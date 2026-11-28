@@ -37,7 +37,8 @@ function getSheet_() {
 function aggregate_() {
   const sheet = getSheet_();
   const rows = sheet.getLastRow() < 2 ? [] : sheet.getRange(2,1,sheet.getLastRow()-1,HEADERS.length).getValues();
-  const since = new Date(Date.now() - 7*24*60*60*1000);
+  const since = new Date();
+  since.setMonth(since.getMonth() - 3);
   const overall = {confirmed:0,partial:0,hallucinated:0};
   const engines = {}; let duration = 0; let people = 0;
   rows.forEach(r => {

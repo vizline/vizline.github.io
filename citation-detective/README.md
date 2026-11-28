@@ -1,6 +1,6 @@
 # Citation Detective
 
-An interactive, anonymous student exercise: select a thesis, obtain five citations from an AI model, verify every source, and view the aggregated results from the last seven days.
+An interactive, anonymous student exercise: select a thesis, obtain five citations from an AI model, verify every source, and view the aggregated results from the last three months.
 
 ## Run the site
 
