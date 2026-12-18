@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kurs: procedury badawcze z Claude</title>
+<meta name="claude:search" content="Interaktywny kurs w krótkich pigułkach o budowaniu procedur badawczych online. Trzy rozdziały: projektowanie procedury w Projekcie Claude, publikacja na GitHub Pages z trybem testowym ?debug oraz zbieranie danych w Arkuszu Google przez Google Apps Script. Spis treści z postępem, nawigacja strzałkami, gotowe prompty i fragmenty kodu z przyciskiem kopiowania.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e7eef6);--mut:light-dark(#4a5d75,#9fb2c8);--line:light-dark(#dbe5ee,#1f3350);--pan:light-dark(#f1f7fc,#11223a);--sky:light-dark(#4fb3e8,#1c5f86);--acc:#ff7a1a;--c1:light-dark(#e8650a,#ff8a33);--c2:light-dark(#1f7fc0,#5bbcf0);--c3:light-dark(#18885a,#3cc285);--code:light-dark(#0f1d30,#060f1b);--c:var(--c2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--c)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.9em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:10px max(16px,3vw);min-height:60px}
+.brand{font-family:Outfit,sans-serif;font-weight:600;font-size:18px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.prog{flex:1;display:flex;align-items:center;gap:10px;max-width:420px;margin-left:auto}
+.bar{flex:1;height:8px;border-radius:8px;background:var(--pan);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+#ptxt{font-size:13px;color:var(--mut);white-space:nowrap}
+#tocbtn{display:none;border:1px solid var(--line);background:var(--pan);border-radius:10px;padding:8px 14px;min-height:44px}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr)}
+nav#toc{position:sticky;top:61px;height:calc(100dvh - 61px);overflow:auto;border-right:1px solid var(--line);padding:20px 14px 40px;background:var(--bg)}
+nav#toc h3{font-size:14px;margin:20px 8px 6px;display:flex;align-items:center;gap:8px}
+nav#toc h3 i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+nav#toc a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:14.5px;line-height:1.35}
+nav#toc a:hover{background:var(--pan)}
+nav#toc a[aria-current]{background:var(--pan);font-weight:600;box-shadow:inset 3px 0 var(--c)}
+nav#toc a b{font-weight:500;color:var(--mut);font-size:13px;width:2.2em;flex:none}
+nav#toc a s{text-decoration:none;margin-left:auto;color:var(--c);font-size:13px;flex:none}
+@media(max-width:900px){.wrap{display:block}#tocbtn{display:block}nav#toc{display:none;position:fixed;inset:61px 0 0 0;height:auto;z-index:15;border:0}nav#toc.open{display:block}.prog{max-width:none}.brand{font-size:16px}}
+@media(max-width:480px){.brand{display:none}}
+main{padding:0 0 60px}
+article{padding:clamp(24px,4vw,48px) max(16px,5vw) 8px;max-width:900px}
+article[data-ch="1"]{--c:var(--c1)}article[data-ch="2"]{--c:var(--c2)}article[data-ch="3"]{--c:var(--c3)}article[data-ch="4"]{--c:var(--acc)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--c);margin-bottom:14px}
+.chip::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+article h2{font-size:clamp(30px,4.2vw,44px);margin-bottom:14px}
+article h3{font-size:21px;margin:30px 0 10px}
+.lead{font-size:19px;line-height:1.5;color:var(--ink);margin:0 0 22px;max-width:68ch}
+article p,article li{max-width:70ch}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px max(16px,5vw) 0;max-width:900px}
+.pager button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px 18px;text-align:left;min-height:64px}
+.pager button:hover{border-color:var(--c);background:var(--pan)}
+.pager button small{display:block;color:var(--mut);font-size:13px}
+.pager button span{font-weight:600}
+.pager #next{text-align:right;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pager #next small{color:inherit;opacity:.75}
+.pager button[hidden]{visibility:hidden;display:block}
+.keys{padding:10px max(16px,5vw);color:var(--mut);font-size:13px}
+</style>
+<header class="top">
+  <button id="tocbtn" aria-expanded="false" aria-controls="toc">Spis treści</button>
+  <a class="brand" href="#start">Procedury badawcze z Claude</a>
+  <div class="prog"><div class="bar" aria-hidden="true"><i id="pbar"></i></div><span id="ptxt">0 z 24 pigułek</span></div>
+</header>
+
+<div class="wrap">
+<nav id="toc" aria-label="Spis treści"></nav>
+<main id="main">
+
+<style>
+.hero{background:var(--sky);color:var(--ink);padding:clamp(28px,5vw,56px) max(16px,5vw) 34px;max-width:none}
+.hero h1{font-size:clamp(32px,4.6vw,52px);max-width:18ch;margin-bottom:16px}
+.hero p{font-size:18px;max-width:60ch;margin:0 0 26px}
+.flow{width:100%;height:auto;display:block}
+.flowlist{display:none;list-style:none;padding:0;margin:0;gap:8px}
+.flowlist li{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:12px;padding:10px 14px}
+.flowlist li i{width:12px;height:12px;border-radius:50%;flex:none}
+.flowlist li small{color:var(--mut);display:block}
+@media(max-width:620px){.flow{display:none}.flowlist{display:grid}}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;padding:32px max(16px,5vw) 0;max-width:1100px}
+.chapters button{text-align:left;border:0;border-radius:16px;padding:20px;background:color-mix(in srgb,var(--c) 14%,var(--bg));min-height:44px}
+.chapters button:hover{background:color-mix(in srgb,var(--c) 24%,var(--bg))}
+.chapters b{display:block;font-family:Outfit,sans-serif;font-size:42px;line-height:1;color:var(--c)}
+.chapters h3{font-size:21px;margin:10px 0 6px}
+.chapters p{margin:0;color:var(--mut);font-size:15px}
+.howto{padding:24px max(16px,5vw) 0;color:var(--mut);max-width:900px}
+</style>
+<article id="start" data-t="Start" style="max-width:none;padding:0">
+  <div class="hero">
+    <h1>Od pomysłu do danych w arkuszu w trzech krokach</h1>
+    <p>Kurs w 24 pigułkach: koncepcja i kod procedury powstają w Projekcie Claude, strona z procedurą żyje na GitHub Pages, a dane same trafiają do Arkusza Google przez Apps Script.</p>
+    <svg class="flow" viewBox="0 0 1040 250" role="img" aria-label="Przepływ: Claude, GitHub Pages, uczestnik, Apps Script, Arkusz Google">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+      <g font-family="Inter,sans-serif" text-anchor="middle">
+        <rect x="0" y="30" width="160" height="130" rx="14" fill="var(--bg)" stroke="var(--c1)" stroke-width="2.5"/>
+        <path d="M54 52h52a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H74l-12 10v-10h-8a8 8 0 0 1-8-8V60a8 8 0 0 1 8-8z" fill="var(--c1)" fill-opacity=".18" stroke="var(--c1)" stroke-width="2"/>
+        <circle cx="66" cy="73" r="3.5" fill="var(--c1)"/><circle cx="80" cy="73" r="3.5" fill="var(--c1)"/><circle cx="94" cy="73" r="3.5" fill="var(--c1)"/>
+        <text x="80" y="128" font-size="17" font-weight="600" fill="var(--ink)">Projekt Claude</text>
+        <text x="80" y="148" font-size="13" fill="var(--mut)">spec + index.html</text>
+
+        <rect x="220" y="30" width="160" height="130" rx="14" fill="var(--bg)" stroke="var(--c2)" stroke-width="2.5"/>
+        <rect x="270" y="52" width="60" height="44" rx="6" fill="var(--c2)" fill-opacity=".14" stroke="var(--c2)" stroke-width="2"/>
+        <line x1="270" y1="63" x2="330" y2="63" stroke="var(--c2)" stroke-width="2"/>
+        <circle cx="277" cy="57.5" r="2" fill="var(--c2)"/><circle cx="284" cy="57.5" r="2" fill="var(--c2)"/>
+        <rect x="278" y="71" width="30" height="5" rx="2" fill="var(--c2)"/><rect x="278" y="81" width="44" height="5" rx="2" fill="var(--c2)" fill-opacity=".5"/>
+        <text x="300" y="128" font-size="17" font-weight="600" fill="var(--ink)">GitHub Pages</text>
+        <text x="300" y="148" font-size="13" fill="var(--mut)">stały adres, ?debug</text>
+
+        <rect x="440" y="30" width="160" height="130" rx="14" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="520" cy="63" r="11" fill="var(--ink)" fill-opacity=".12" stroke="var(--ink)" stroke-width="2"/>
+        <path d="M498 100c0-14 10-22 22-22s22 8 22 22" fill="var(--ink)" fill-opacity=".12" stroke="var(--ink)" stroke-width="2"/>
+        <text x="520" y="128" font-size="17" font-weight="600" fill="var(--ink)">Uczestnik</text>
+        <text x="520" y="148" font-size="13" fill="var(--mut)">przechodzi procedurę</text>
+
+        <rect x="660" y="30" width="160" height="130" rx="14" fill="var(--bg)" stroke="var(--c3)" stroke-width="2.5"/>
+        <text x="740" y="88" font-size="34" font-weight="600" fill="var(--c3)" font-family="JetBrains Mono,monospace">{ }</text>
+        <text x="740" y="128" font-size="17" font-weight="600" fill="var(--ink)">Apps Script</text>
+        <text x="740" y="148" font-size="13" fill="var(--mut)">doPost na /exec</text>
+
+        <rect x="880" y="30" width="160" height="130" rx="14" fill="var(--bg)" stroke="var(--c3)" stroke-width="2.5"/>
+        <rect x="932" y="52" width="56" height="44" rx="4" fill="var(--c3)" fill-opacity=".14" stroke="var(--c3)" stroke-width="2"/>
+        <path d="M932 66h56M932 81h56M951 52v44M970 52v44" stroke="var(--c3)" stroke-width="1.5"/>
+        <rect x="933" y="53" width="55" height="13" fill="var(--c3)" fill-opacity=".35"/>
+        <text x="960" y="128" font-size="17" font-weight="600" fill="var(--ink)">Arkusz Google</text>
+        <text x="960" y="148" font-size="13" fill="var(--mut)">wiersz = osoba</text>
+
+        <g stroke="var(--ink)" stroke-width="2" fill="none" marker-end="url(#ar)">
+          <path d="M166 92H212"/><path d="M386 92H432"/><path d="M606 92H652"/><path d="M826 92H872"/>
+        </g>
+        <g font-size="13" fill="var(--ink)" font-weight="500">
+          <text x="190" y="80">push</text><text x="410" y="80">link</text><text x="630" y="80">POST</text><text x="850" y="80">zapis</text>
+        </g>
+        <path d="M0 192H160" stroke="var(--c1)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M220 192H600" stroke="var(--c2)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M660 192H1040" stroke="var(--c3)" stroke-width="5" stroke-linecap="round"/>
+        <text x="80" y="220" font-size="14" font-weight="600" fill="var(--ink)">Rozdział 1</text>
+        <text x="410" y="220" font-size="14" font-weight="600" fill="var(--ink)">Rozdział 2</text>
+        <text x="850" y="220" font-size="14" font-weight="600" fill="var(--ink)">Rozdział 3</text>
+      </g>
+    </svg>
+    <ol class="flowlist">
+      <li><i style="background:var(--c1)"></i><div><b>Projekt Claude</b><small>specyfikacja i index.html · rozdział 1</small></div></li>
+      <li><i style="background:var(--c2)"></i><div><b>GitHub Pages</b><small>stały adres, tryb ?debug · rozdział 2</small></div></li>
+      <li><i style="background:var(--ink)"></i><div><b>Uczestnik</b><small>przechodzi procedurę w przeglądarce</small></div></li>
+      <li><i style="background:var(--c3)"></i><div><b>Apps Script</b><small>doPost przyjmuje dane · rozdział 3</small></div></li>
+      <li><i style="background:var(--c3)"></i><div><b>Arkusz Google</b><small>jeden wiersz na osobę</small></div></li>
+    </ol>
+  </div>
+  <div class="chapters">
+    <button data-go="c1" style="--c:var(--c1)"><b>1</b><h3>Claude</h3><p>Projekt, materiały, instrukcje, specyfikacja i kod procedury. 7 pigułek.</p></button>
+    <button data-go="c2" style="--c:var(--c2)"><b>2</b><h3>GitHub Pages</h3><p>Publikacja, aktualizacje, tryb <span style="white-space:nowrap">?debug</span> i parametry adresu. 8 pigułek.</p></button>
+    <button data-go="c3" style="--c:var(--c3)"><b>3</b><h3>Apps Script</h3><p>Arkusz jako baza, doPost, wdrożenie i połączenie z procedurą. 9 pigułek.</p></button>
+  </div>
+  <p class="howto">Przechodź między pigułkami przyciskami na dole strony albo strzałkami ← → na klawiaturze. Spis treści zaznacza przeczytane pigułki; postęp i zaznaczone checklisty zapamiętuje ta przeglądarka. Na końcu czeka ściągawka z całym workflow i tabelą typowych błędów.</p>
+</article>
+
+<style>
+.cover{max-width:none;padding:0}
+.cover .band{background:color-mix(in srgb,var(--c) 16%,var(--bg));padding:clamp(32px,5vw,64px) max(16px,5vw)}
+.cover .num{font-family:Outfit,sans-serif;font-size:clamp(80px,12vw,140px);line-height:.85;color:var(--c);font-weight:600}
+.cover h2{margin-top:14px}
+.cover .lead{margin-bottom:0}
+.cover .body{padding:28px max(16px,5vw) 0;max-width:900px}
+.outcome{background:var(--pan);border-radius:14px;padding:16px 20px;margin:0 0 20px}
+.outcome b{display:block;margin-bottom:4px}
+.toclist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.toclist button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 16px;display:flex;gap:14px;min-height:48px}
+.toclist button:hover{border-color:var(--c)}
+.toclist button b{color:var(--c);width:2.2em;flex:none}
+</style>
+
+<article id="c1" class="cover" data-ch="1" data-t="Rozdział 1: Claude">
+  <div class="band">
+    <div class="num">1</div>
+    <h2>Claude: projekt procedury</h2>
+    <p class="lead">Zanim powstanie pierwsza linijka kodu, procedura musi istnieć jako specyfikacja. Pracujesz w jednym Projekcie Claude, który pełni rolę teczki badania.</p>
+  </div>
+  <div class="body">
+    <div class="outcome"><b>Po tym rozdziale masz</b>zatwierdzoną specyfikację (SPEC.md), plik index.html z trybem testowym ?debug i listę zmiennych, która stanie się kolumnami arkusza.</div>
+    <ul class="toclist" data-list="1"></ul>
+  </div>
+</article>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:15px}
+.cmp th,.cmp td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-family:Outfit,sans-serif;font-size:16px;border-bottom:2px solid var(--ink)}
+.cmp td:first-child{font-weight:600;width:20%}
+.cmp .win{background:color-mix(in srgb,var(--c) 9%,transparent)}
+.rule{background:var(--pan);border-radius:14px;padding:16px 20px;margin:20px 0}
+.rule b{color:var(--c)}
+.trap{background:color-mix(in srgb,var(--acc) 12%,var(--bg));border-radius:14px;padding:14px 18px;margin:20px 0}
+.trap b{color:light-dark(#b34d00,#ff9b4f)}
+</style>
+<article id="c1-projekt" class="pill" data-ch="1" data-n="1.1" data-t="Projekt zamiast osobnych czatów">
+  <div class="chip">Rozdział 1 · Claude · 1.1</div>
+  <h2>Projekt zamiast osobnych czatów</h2>
+  <p class="lead">Projekt to wspólny kontekst dla wielu rozmów: materiały i zasady podajesz raz, a każdy nowy czat startuje z tą samą wiedzą.</p>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th></th><th>Osobne czaty</th><th class="win">Projekt Claude</th></tr></thead>
+    <tbody>
+      <tr><td>Materiały</td><td>Wklejasz opis badania i skale w każdej rozmowie od nowa.</td><td class="win">Pliki leżą w wiedzy projektu i są dostępne w każdym czacie.</td></tr>
+      <tr><td>Zasady</td><td>Konwencje kodu powtarzasz albo o nich zapominasz.</td><td class="win">Instrukcje projektu dołączają się do każdej rozmowy automatycznie.</td></tr>
+      <tr><td>Wątki</td><td>Jedna rozmowa rośnie i z czasem traci ostrość.</td><td class="win">Krótkie czaty na jedno zadanie (spec, kod, bodźce, pilotaż) na wspólnej wiedzy.</td></tr>
+      <tr><td>Porządek</td><td>Wersje i ustalenia rozproszone po historii.</td><td class="win">Wszystko o badaniu w jednym miejscu; w planach zespołowych projekt można udostępnić współpracownikom.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="rule"><b>Zasada:</b> jedno badanie = jeden projekt. Każde zadanie = osobny, krótki czat w tym projekcie.</div>
+  <h3>Jak założyć</h3>
+  <p>W bocznym menu Claude wybierz <b>Projekty → Nowy projekt</b>, nadaj nazwę opisującą badanie (np. „Efekt X — procedura online 2027”), a potem dodaj pliki do wiedzy projektu i wpisz instrukcje. Kolejne dwie pigułki mówią, co dokładnie tam umieścić.</p>
+</article>
+
+<style>
+.files{display:grid;gap:10px;margin:4px 0 20px}
+.file{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.file code{font-weight:600;color:var(--c);font-size:14.5px}
+@media(max-width:560px){.file{grid-template-columns:1fr;gap:4px}}
+</style>
+<article id="c1-wiedza" class="pill" data-ch="1" data-n="1.2" data-t="Co włożyć do wiedzy projektu">
+  <div class="chip">Rozdział 1 · Claude · 1.2</div>
+  <h2>Co włożyć do wiedzy projektu</h2>
+  <p class="lead">Do wiedzy trafia wszystko, czego Claude potrzebuje, żeby nie zgadywać: opis badania, pełne materiały, szablon i dokumenty etyczne.</p>
+  <div class="files">
+    <div class="file"><code>opis_badania.md</code><span>Pytanie badawcze, hipotezy, schemat (np. 2 × 2 międzygrupowy), warunki, planowana liczebność.</span></div>
+    <div class="file"><code>materialy.docx</code><span>Pełne brzmienie instrukcji, bodźców i pozycji skal razem z kluczem i skalą odpowiedzi.</span></div>
+    <div class="file"><code>SPEC.md</code><span>Specyfikacja procedury. Powstaje w pigułce 1.4 i od tej pory jest aktualizowana przy każdej zmianie.</span></div>
+    <div class="file"><code>szablon_index.html</code><span>Działająca procedura z wcześniejszego badania. Claude przejmie jej strukturę, styl i sposób zapisu danych.</span></div>
+    <div class="file"><code>zgoda_i_debriefing.md</code><span>Treść świadomej zgody, informacja o przetwarzaniu danych i tekst wyjaśnienia po badaniu.</span></div>
+  </div>
+  <p><b>Gdy repozytorium jest już na GitHubie</b>, możesz dodać jego pliki do wiedzy projektu przez integrację z GitHubem. Claude czyta wtedy aktualną wersję procedury, a nie kopię sprzed tygodnia; po zmianach w repo odśwież synchronizację.</p>
+  <div class="trap"><b>Nie dodawaj:</b> danych uczestników, haseł, kluczy dostępowych ani adresów e-mail osób badanych.</div>
+</article>
+
+<style>
+.code{margin:14px 0 22px;border-radius:14px;overflow:hidden;background:var(--code);color:#e6edf5}
+.code .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 8px 6px 16px;background:color-mix(in srgb,var(--c) 30%,#0b1626);font-size:13px;font-weight:600}
+.code .hd button{background:rgba(255,255,255,.12);border:0;border-radius:8px;padding:8px 14px;font-size:13px;min-height:36px;color:#fff}
+.code .hd button:hover{background:rgba(255,255,255,.22)}
+.code pre{margin:0;padding:16px 18px;font:13.5px/1.6 'JetBrains Mono',ui-monospace,monospace;white-space:pre;tab-size:2}
+.code.prompt pre{white-space:pre-wrap;font-family:Inter,sans-serif;font-size:15px}
+textarea.src{display:none}
+</style>
+<article id="c1-instrukcje" class="pill" data-ch="1" data-n="1.3" data-t="Instrukcje projektu">
+  <div class="chip">Rozdział 1 · Claude · 1.3</div>
+  <h2>Instrukcje projektu: stałe reguły gry</h2>
+  <p class="lead">Instrukcje projektu działają jak regulamin dołączany do każdej rozmowy. Wpisz w nie konwencje techniczne, a każdy wygenerowany plik będzie pasował do reszty łańcucha.</p>
+  <p>Wklej poniższy tekst w polu <b>Instrukcje</b> projektu i dopasuj go do swojego stylu pracy.</p>
+<textarea class="src" data-l="Instrukcje projektu" data-k="prompt">Jesteś asystentem do budowy procedur badań psychologicznych online.
+
+Zasady techniczne:
+- Procedura = jeden plik index.html (HTML, CSS i JavaScript w jednym pliku), bez frameworków i bez kroku budowania; ma działać na GitHub Pages.
+- Każdy ekran to <section class="screen" id="nazwa">; przejścia wyłącznie funkcją show(id).
+- Wszystkie dane trafiają do jednego obiektu data; na końcu wysyła je funkcja sendData() na adres ze stałej ENDPOINT (Google Apps Script).
+- Zawsze implementuj tryb ?debug: pasek ostrzegawczy, panel skoków między ekranami, czasy skrócone 10 razy, losowe wypełnianie odpowiedzi, podgląd obiektu data, pole debug: true w danych.
+- Warunek eksperymentalny bierz z parametru ?cond=, a gdy go brak, losuj; zawsze zapisuj go w danych.
+- Nazwy pól w data = nazwy kolumn w arkuszu: snake_case, bez polskich znaków.
+- Teksty dla uczestnika po polsku, komentarze w kodzie po angielsku.
+
+Zasady pracy:
+- Zanim napiszesz kod, sprawdź, czy prośba zgadza się z SPEC.md; jeśli nie, zapytaj.
+- Zmieniaj tylko to, o co proszę, i podawaj cały plik po zmianie.
+- Po każdej zmianie wypisz, co sprawdzić w trybie ?debug.</textarea>
+  <div class="rule"><b>Dlaczego tak:</b> jeden plik łatwo opublikować; nazwy pól równe kolumnom oszczędzają przekodowywania; tryb ?debug w każdej wersji skraca testy z kwadransa do minuty.</div>
+</article>
+
+<style>
+.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 22px;counter-reset:s}
+.steps4 div{border-radius:14px;padding:14px 16px;background:color-mix(in srgb,var(--c) 11%,var(--bg));counter-increment:s}
+.steps4 div::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:600;margin-bottom:8px}
+.steps4 b{display:block}
+.steps4 span{font-size:14.5px;color:var(--mut)}
+.small{font-size:13px;color:var(--mut)}
+</style>
+<article id="c1-spec" class="pill" data-ch="1" data-n="1.4" data-t="Najpierw specyfikacja, potem kod">
+  <div class="chip">Rozdział 1 · Claude · 1.4</div>
+  <h2>Najpierw specyfikacja, potem kod</h2>
+  <p class="lead">Pierwszy czat w projekcie kończy się dokumentem, nie kodem. Specyfikacja to umowa: co uczestnik widzi, w jakiej kolejności i co dokładnie zapisujemy.</p>
+  <div class="steps4">
+    <div><b>Ekrany</b><span>kolejność, treść, minimalny czas, warunki przejścia</span></div>
+    <div><b>Warunki</b><span>liczba grup, sposób losowania, co różni warunki</span></div>
+    <div><b>Zmienne</b><span>nazwa kolumny, typ, przykład wartości</span></div>
+    <div><b>Wyjścia</b><span>rezygnacja, błąd zapisu, powrót do strony</span></div>
+  </div>
+<textarea class="src" data-l="Prompt: specyfikacja" data-k="prompt">Na podstawie pliku opis_badania.md i materialy.docx przygotuj specyfikację procedury online:
+1. Lista ekranów w kolejności: identyfikator, zawartość, minimalny czas, co uruchamia przejście dalej.
+2. Warunki eksperymentalne i sposób przydziału.
+3. Tabela zmiennych do zapisania: nazwa kolumny, typ, przykładowa wartość, na którym ekranie powstaje.
+4. Sytuacje awaryjne: rezygnacja, odświeżenie strony, brak internetu przy zapisie.
+Nie pisz jeszcze kodu. Na końcu zadaj mi pytania o wszystko, co jest niejednoznaczne.</textarea>
+  <p>Fragment tabeli zmiennych, której możesz się spodziewać:</p>
+  <div class="scroll"><table class="cmp">
+    <thead><tr><th>Kolumna</th><th>Typ</th><th>Przykład</th><th>Ekran</th></tr></thead>
+    <tbody>
+      <tr><td>pid</td><td>tekst</td><td>5f3a…c91</td><td>start</td></tr>
+      <tr><td>cond</td><td>tekst</td><td>B</td><td>start</td></tr>
+      <tr><td>q1_zgoda</td><td>liczba 1–7</td><td>5</td><td>kwestionariusz</td></tr>
+      <tr><td>rt_mean_ms</td><td>liczba</td><td>612</td><td>zadanie</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Wartości w tabeli są przykładowe.</p>
+  <div class="rule"><b>Potem:</b> zaakceptowaną specyfikację zapisz jako SPEC.md i dodaj do wiedzy projektu. Od teraz każda zmiana procedury zaczyna się od zmiany w SPEC.md.</div>
+</article>
+
+<style>
+.screens{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 8px}
+.screens span{border:2px solid var(--c);border-radius:10px;padding:8px 12px;font-weight:600;font-size:14.5px;background:var(--bg)}
+.screens em{font-style:normal;color:var(--mut)}
+.screens .dbg{border-style:dashed;border-color:var(--mut);color:var(--mut)}
+</style>
+<article id="c1-kod" class="pill" data-ch="1" data-n="1.5" data-t="Od specyfikacji do index.html">
+  <div class="chip">Rozdział 1 · Claude · 1.5</div>
+  <h2>Od specyfikacji do index.html</h2>
+  <p class="lead">Nowy czat w tym samym projekcie i krótki prompt: Claude buduje cały plik procedury, który od razu oglądasz w podglądzie obok rozmowy.</p>
+<textarea class="src" data-l="Prompt: budowa procedury" data-k="prompt">Zbuduj index.html zgodnie z SPEC.md i instrukcjami projektu.
+Wzoruj się na strukturze i wyglądzie pliku szablon_index.html.
+Stałą ENDPOINT ustaw na 'TU_WKLEJ_URL' (uzupełnię ją po wdrożeniu Apps Script).
+Na czas testów w podglądzie ustaw FORCE_DEBUG = true.
+Na końcu wypisz listę rzeczy do sprawdzenia w trybie ?debug.</textarea>
+  <h3>Typowa anatomia procedury</h3>
+  <div class="screens"><span>zgoda</span><em>→</em><span>instrukcja</span><em>→</em><span>zadanie</span><em>→</em><span>kwestionariusz</span><em>→</em><span>zapis</span><em>→</em><span>koniec</span><em>+</em><span class="dbg">panel debug</span></div>
+  <p class="small">Panel debug istnieje tylko w trybie ?debug lub przy FORCE_DEBUG = true.</p>
+<textarea class="src" data-l="Szkielet pliku, który powstanie">&lt;section class="screen" id="zgoda"&gt; … &lt;/section&gt;
+&lt;section class="screen" id="instrukcja" hidden&gt; … &lt;/section&gt;
+&lt;section class="screen" id="zadanie" hidden&gt; … &lt;/section&gt;
+&lt;section class="screen" id="koniec" hidden&gt; … &lt;/section&gt;
+
+&lt;script&gt;
+  const ENDPOINT = 'TU_WKLEJ_URL';
+  const FORCE_DEBUG = false;             // true tylko na czas podglądu w Claude
+  const params = new URLSearchParams(location.search);
+  const DEBUG = FORCE_DEBUG || params.has('debug');
+  const data = { pid: crypto.randomUUID(), debug: DEBUG, screens: [] };
+
+  function show(id) { /* pokaż jeden ekran, zapisz czas wejścia */ }
+  async function sendData(payload) { /* wysyłka do Apps Script — pigułka 3.6 */ }
+&lt;/script&gt;</textarea>
+  <div class="trap"><b>Podgląd w Claude:</b> nie dopiszesz tam ?debug do adresu, dlatego na czas testów służy stała FORCE_DEBUG. Przed publikacją ustaw ją na false.</div>
+</article>
+
+<style>
+.habits{display:grid;gap:12px;margin:8px 0 20px}
+.habits div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.habits i{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,var(--bg));display:grid;place-items:center;font-style:normal;font-weight:600;color:var(--c);font-family:Outfit,sans-serif;font-size:20px}
+.habits p{margin:0}
+</style>
+<article id="c1-iteracje" class="pill" data-ch="1" data-n="1.6" data-t="Poprawki bez chaosu">
+  <div class="chip">Rozdział 1 · Claude · 1.6</div>
+  <h2>Poprawki bez chaosu</h2>
+  <p class="lead">Kolejne wersje powstają w minutę, więc łatwo się w nich zgubić. Trzy nawyki temu zapobiegają.</p>
+  <div class="habits">
+    <div><i>1</i><p><b>Jedna zmiana, konkretny ekran.</b> „Na ekranie instrukcja przycisk Dalej ma być aktywny dopiero po 10 s” działa lepiej niż „popraw instrukcję”.</p></div>
+    <div><i>2</i><p><b>Zawsze cały plik po zmianie.</b> Ręczne sklejanie fragmentów to najczęstsze źródło błędów w działającej procedurze.</p></div>
+    <div><i>3</i><p><b>Historię wersji trzyma GitHub.</b> W rozmowie i w wiedzy projektu ma być tylko aktualny plik; stare wersje znajdziesz w historii commitów (rozdział 2).</p></div>
+  </div>
+  <p>Przed publikacją poproś o przegląd w osobnym czacie — świeży wątek nie jest przywiązany do własnych decyzji:</p>
+<textarea class="src" data-l="Prompt: przegląd procedury" data-k="prompt">Zrób przegląd index.html jak recenzent metodologiczny i programista:
+1. Czy każda zmienna z SPEC.md trafia do obiektu data pod właściwą nazwą?
+2. Czy przydział do warunku jest poprawny i zapisany w danych?
+3. Co się stanie przy odświeżeniu strony, podwójnym kliknięciu „Dalej” i braku internetu w chwili zapisu?
+4. Czy w trybie ?debug da się dojść do każdego ekranu?
+Wypisz problemy od najpoważniejszego. Nie poprawiaj jeszcze kodu.</textarea>
+</article>
+
+<style>
+.check{list-style:none;padding:0;margin:8px 0 20px;display:grid;gap:8px}
+.check label{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer;min-height:52px}
+.check input{width:22px;height:22px;accent-color:var(--c);flex:none}
+.check input:checked+span{color:var(--mut)}
+</style>
+<article id="c1-gotowe" class="pill" data-ch="1" data-n="1.7" data-t="Checklista przed publikacją">
+  <div class="chip">Rozdział 1 · Claude · 1.7</div>
+  <h2>Checklista przed publikacją</h2>
+  <p class="lead">Zanim plik trafi na GitHub, sprawdź pięć rzeczy. Zaznaczenia zapamiętuje ta przeglądarka.</p>
+  <ul class="check">
+    <li><label><input type="checkbox" id="k1-1"><span>SPEC.md jest zatwierdzona i aktualna w wiedzy projektu.</span></label></li>
+    <li><label><input type="checkbox" id="k1-2"><span>Podgląd w Claude przechodzi od zgody do ekranu końcowego bez błędów.</span></label></li>
+    <li><label><input type="checkbox" id="k1-3"><span>W trybie debug panel przenosi na każdy ekran, a podgląd danych się aktualizuje.</span></label></li>
+    <li><label><input type="checkbox" id="k1-4"><span>Pola obiektu data odpowiadają kolumnom, które chcesz mieć w arkuszu.</span></label></li>
+    <li><label><input type="checkbox" id="k1-5"><span>FORCE_DEBUG = false, a ENDPOINT czeka na adres z Apps Script.</span></label></li>
+  </ul>
+</article>
+
+<article id="c2" class="cover" data-ch="2" data-t="Rozdział 2: GitHub Pages">
+  <div class="band">
+    <div class="num">2</div>
+    <h2>GitHub Pages: procedura pod stałym adresem</h2>
+    <p class="lead">GitHub przechowuje pliki i pełną historię ich zmian, a Pages zamienia repozytorium w stronę WWW. Każda zapisana zmiana pojawia się online po około minucie.</p>
+  </div>
+  <div class="body">
+    <div class="outcome"><b>Po tym rozdziale masz</b>procedurę pod adresem w rodzaju https://nazwa-konta.github.io/badania/efekt-x/ oraz wersję testową pod tym samym adresem z dopiskiem ?debug.</div>
+    <ul class="toclist" data-list="2"></ul>
+  </div>
+</article>
+
+<style>
+.gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:8px 0 20px}
+.gloss div{border-radius:14px;padding:16px 18px;background:var(--pan)}
+.gloss b{display:block;font-family:Outfit,sans-serif;font-size:19px;color:var(--c);margin-bottom:4px}
+.gloss span{font-size:15px}
+</style>
+<article id="c2-github" class="pill" data-ch="2" data-n="2.1" data-t="GitHub w 60 sekund">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.1</div>
+  <h2>GitHub w 60 sekund</h2>
+  <p class="lead">Do pracy z procedurami wystarczy pięć pojęć. Darmowe konto na github.com w zupełności wystarcza.</p>
+  <div class="gloss">
+    <div><b>Repozytorium</b><span>Folder projektu w chmurze razem z pełną historią zmian. Jedno badanie = jedno repo albo jeden folder we wspólnym repo.</span></div>
+    <div><b>Commit</b><span>Zapisana migawka zmian z krótkim opisem, np. „skrócona instrukcja”. Każdy commit można obejrzeć i przywrócić.</span></div>
+    <div><b>Gałąź main</b><span>Główna wersja plików. To z niej GitHub Pages publikuje stronę.</span></div>
+    <div><b>Push</b><span>Wysłanie commitów z komputera do GitHuba. W przeglądarce commit od razu trafia na GitHub.</span></div>
+    <div><b>Nazwa konta</b><span>Staje się częścią adresu strony, więc wybierz ją z myślą o uczestnikach.</span></div>
+  </div>
+</article>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin:8px 0 20px}
+.two>div{border-radius:16px;padding:18px 20px;border:2px solid var(--line)}
+.two>div.yes{border-color:var(--c)}
+.two h3{margin:0 0 8px;font-size:19px}
+.two ul{margin:0;padding-left:20px}
+.two li{margin:4px 0}
+</style>
+<article id="c2-pages" class="pill" data-ch="2" data-n="2.2" data-t="Czym jest GitHub Pages">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.2</div>
+  <h2>Czym jest GitHub Pages</h2>
+  <p class="lead">To darmowy hosting stron statycznych: serwuje pliki HTML, CSS, JavaScript i obrazy dokładnie takie, jakie leżą w repozytorium.</p>
+  <div class="two">
+    <div class="yes"><h3>Potrafi</h3><ul>
+      <li>dać stały adres https dla każdej procedury,</li>
+      <li>publikować automatycznie po każdym commicie,</li>
+      <li>zachować historię: wiesz, co dokładnie widział uczestnik w danym dniu.</li></ul></div>
+    <div><h3>Nie potrafi</h3><ul>
+      <li>uruchamiać kodu po stronie serwera,</li>
+      <li>zapisywać danych — strona nie ma ich gdzie trzymać,</li>
+      <li>ukryć kodu przed odwiedzającymi.</li></ul></div>
+  </div>
+  <div class="rule"><b>Stąd podział ról:</b> Pages wyświetla procedurę, a dane odbiera Apps Script (rozdział 3).</div>
+  <p class="small">Na darmowym koncie Pages działa dla repozytoriów publicznych; publikacja z repozytorium prywatnego wymaga płatnego planu (pracownicy uczelni często dostają go bezpłatnie w programie GitHub Education).</p>
+</article>
+
+<style>
+.steps{list-style:none;counter-reset:s;padding:0;margin:8px 0 20px;display:grid;gap:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:0 0 18px;position:relative;max-width:none}
+.steps li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:600;position:relative;z-index:1}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:color-mix(in srgb,var(--c) 35%,transparent)}
+.steps li div{padding-top:6px}
+kbd{font:600 13.5px Inter,sans-serif;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+</style>
+<article id="c2-wlacz" class="pill" data-ch="2" data-n="2.3" data-t="Włączenie Pages krok po kroku">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.3</div>
+  <h2>Włączenie Pages krok po kroku</h2>
+  <p class="lead">Od pustego konta do działającego adresu dzieli cię pięć kroków i około pięciu minut.</p>
+  <ol class="steps">
+    <li><div><b>Utwórz repozytorium.</b> Na github.com: <kbd>New repository</kbd> → nazwa (np. <code>badania</code>) → <kbd>Public</kbd> → zaznacz <kbd>Add a README file</kbd> → <kbd>Create repository</kbd>.</div></li>
+    <li><div><b>Wgraj procedurę.</b> <kbd>Add file</kbd> → <kbd>Upload files</kbd> → przeciągnij folder z index.html → <kbd>Commit changes</kbd>.</div></li>
+    <li><div><b>Włącz Pages.</b> <kbd>Settings</kbd> → <kbd>Pages</kbd> → Source: <kbd>Deploy from a branch</kbd> → Branch: <kbd>main</kbd>, folder <kbd>/ (root)</kbd> → <kbd>Save</kbd>.</div></li>
+    <li><div><b>Odbierz adres.</b> Po około minucie w <kbd>Settings → Pages</kbd> pojawi się adres <code>https://nazwa-konta.github.io/badania/</code>.</div></li>
+    <li><div><b>Sprawdzaj publikację.</b> Zakładka <kbd>Actions</kbd> pokazuje zadanie „pages build and deployment”; zielony znak oznacza, że nowa wersja jest online.</div></li>
+  </ol>
+</article>
+
+<article id="c2-struktura" class="pill" data-ch="2" data-n="2.4" data-t="Porządek w repozytorium">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.4</div>
+  <h2>Porządek w repozytorium</h2>
+  <p class="lead">Każda procedura w osobnym folderze daje przewidywalne adresy, a stare badania nie giną przy nowych.</p>
+<textarea class="src" data-l="Struktura repozytorium">badania/                      ← repozytorium
+├── README.md                 ← co jest gdzie, które wersje zbierały dane
+├── efekt-x/
+│   ├── index.html            ← …github.io/badania/efekt-x/
+│   ├── bodzce/               ← obrazy, dźwięki
+│   └── SPEC.md
+└── pilotaz-y/
+    └── index.html            ← …github.io/badania/pilotaz-y/</textarea>
+  <ul>
+    <li><b>Nazwy bez spacji i polskich znaków</b>; GitHub Pages rozróżnia wielkość liter (<code>Efekt-X</code> ≠ <code>efekt-x</code>).</li>
+    <li><b>Plik index.html w folderze</b> daje krótki adres bez nazwy pliku na końcu.</li>
+    <li><b>W README.md zapisz</b>, którą wersję (data i identyfikator commita) uruchomiono przy zbieraniu danych — przyda się w sekcji Metoda i przy preregistracji.</li>
+  </ul>
+</article>
+
+<style>
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:8px 0 20px}
+.ways div{border-radius:16px;padding:18px;background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.ways h3{margin:0 0 6px;font-size:18px}
+.ways p{margin:0 0 8px;font-size:15px}
+.ways small{display:block;color:var(--mut);font-size:13.5px}
+.meter{height:6px;border-radius:6px;background:var(--line);margin:10px 0 4px}
+.meter i{display:block;height:100%;border-radius:6px;background:var(--c)}
+</style>
+<article id="c2-publikacja" class="pill" data-ch="2" data-n="2.5" data-t="Publikacja i aktualizacja">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.5</div>
+  <h2>Publikacja i aktualizacja: trzy drogi</h2>
+  <p class="lead">Każdy commit w gałęzi main automatycznie publikuje nową wersję strony. Drogi różnią się tylko tym, jak plik z Claude trafia do repozytorium.</p>
+  <div class="ways">
+    <div><h3>Przeglądarka</h3><p>W repo otwórz plik → ikona ołówka albo <b>Add file → Upload files</b> → <b>Commit changes</b>.</p><div class="meter"><i style="width:30%"></i></div><small>Automatyzacja: niska · na start i drobne poprawki</small></div>
+    <div><h3>GitHub Desktop</h3><p>Repo sklonowane na dysk. Zapisujesz plik do folderu → <b>Commit</b> → <b>Push</b>.</p><div class="meter"><i style="width:60%"></i></div><small>Automatyzacja: średnia · przy częstych zmianach i wielu plikach</small></div>
+    <div><h3>Claude Code</h3><p>Claude pracuje wprost w repozytorium: zmienia pliki, sprawdza je i sam robi commit oraz push.</p><div class="meter"><i style="width:95%"></i></div><small>Automatyzacja: pełna · gdy procedur jest wiele</small></div>
+  </div>
+<textarea class="src" data-l="Prompt dla Claude Code" data-k="prompt">W folderze efekt-x zastosuj w index.html zmiany opisane w SPEC.md w sekcji „Zmiany”.
+Sprawdź, czy w trybie ?debug nadal da się przejść przez wszystkie ekrany.
+Zrób commit z krótkim opisem zmian po polsku i wypchnij go do gałęzi main.</textarea>
+  <div class="trap"><b>Stara wersja na ekranie?</b> Przeglądarka trzyma kopię w pamięci podręcznej. Po publikacji odśwież stronę z pominięciem pamięci (Ctrl+F5, na Macu Cmd+Shift+R) albo dopisz do adresu <code>?v=2</code>.</div>
+</article>
+
+<style>
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0 18px}
+.feat div{border-radius:12px;padding:12px 14px;border:1px dashed var(--c);font-size:15px}
+.feat b{display:block}
+.urls{display:grid;gap:8px;margin:8px 0 20px}
+.urls div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:12px;padding:10px 14px;background:var(--pan)}
+.urls code{font-size:14px}
+.urls span{font-size:13px;font-weight:600;color:var(--c);white-space:nowrap}
+@media(max-width:520px){.urls div{grid-template-columns:1fr}}
+</style>
+<article id="c2-debug" class="pill" data-ch="2" data-n="2.6" data-t="Tryb ?debug">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.6</div>
+  <h2>Tryb ?debug: ten sam plik, inna rola</h2>
+  <p class="lead">Dopisek ?debug w adresie zamienia procedurę w wersję testową. Nie ma osobnego pliku, który mógłby się rozjechać z wersją dla uczestników, a uczestnik nigdy jej nie zobaczy.</p>
+  <div class="urls">
+    <div><code>…github.io/badania/efekt-x/</code><span>uczestnicy</span></div>
+    <div><code>…github.io/badania/efekt-x/?debug</code><span>testy</span></div>
+    <div><code>…github.io/badania/efekt-x/?debug&amp;cond=B</code><span>test warunku B</span></div>
+  </div>
+  <div class="feat">
+    <div><b>Pasek „TRYB DEBUG”</b>nie da się go pomylić z wersją właściwą</div>
+    <div><b>Panel skoków</b>przycisk dla każdego ekranu</div>
+    <div><b>Czasy × 0,1</b>10-sekundowa instrukcja trwa sekundę</div>
+    <div><b>Losowe odpowiedzi</b>jedno kliknięcie wypełnia ekran</div>
+    <div><b>Podgląd danych</b>obiekt data na żywo</div>
+    <div><b>debug: true</b>wiersz trafi do zakładki testowej</div>
+  </div>
+<textarea class="src" data-l="JavaScript: tryb debug">// --- tryb debug: ?debug w adresie (albo FORCE_DEBUG w podglądzie) ---
+const FORCE_DEBUG = false;
+const params = new URLSearchParams(location.search);
+const DEBUG = FORCE_DEBUG || params.has('debug');
+const SPEED = DEBUG ? 0.1 : 1;                  // wszystkie czasy × 0,1
+
+const data = { pid: crypto.randomUUID(), debug: DEBUG, screens: [] };
+const screens = [...document.querySelectorAll('.screen')];
+
+function wait(ms, fn) { setTimeout(fn, ms * SPEED); }   // używaj zamiast setTimeout
+
+if (DEBUG) {
+  document.body.classList.add('debug');
+  const panel = document.createElement('aside');
+  panel.id = 'debug-panel';
+  panel.innerHTML = '<b>DEBUG</b><div>' +
+    screens.map(s => `<button data-go="${s.id}">${s.id}</button>`).join('') +
+    '</div><button id="dbg-fill">Wypełnij losowo</button><pre id="dbg-data"></pre>';
+  document.body.append(panel);
+  panel.addEventListener('click', e => {
+    if (e.target.dataset.go) show(e.target.dataset.go);
+    if (e.target.id === 'dbg-fill') autofill();
+  });
+}
+
+function show(id) {
+  screens.forEach(s => s.hidden = s.id !== id);
+  data.screens.push({ id, t: Date.now() });
+  if (DEBUG) document.getElementById('dbg-data').textContent = JSON.stringify(data, null, 2);
+}
+
+function autofill() {                           // losowe odpowiedzi na bieżącym ekranie
+  const scr = document.querySelector('.screen:not([hidden])');
+  const names = new Set([...scr.querySelectorAll('input[type=radio]')].map(r => r.name));
+  names.forEach(n => {
+    const opts = scr.querySelectorAll(`input[name="${n}"]`);
+    opts[Math.floor(Math.random() * opts.length)].checked = true;
+  });
+  scr.querySelectorAll('input[type=text], textarea').forEach(i => i.value ||= 'test');
+}
+
+show(screens[0].id);</textarea>
+<textarea class="src" data-l="CSS: wygląd panelu">body.debug::before { content: 'TRYB DEBUG'; position: fixed; inset: 0 0 auto 0;
+  background: #e00; color: #fff; text-align: center; font: 600 12px sans-serif;
+  padding: 3px; z-index: 9999; }
+#debug-panel { position: fixed; right: 8px; bottom: 8px; width: min(340px, 90vw);
+  max-height: 55vh; overflow: auto; background: #111; color: #9f9;
+  font: 12px monospace; padding: 10px; border-radius: 8px; z-index: 9999; }
+#debug-panel button { margin: 2px; font: inherit; }</textarea>
+  <div class="rule"><b>Gotowa procedura bez trybu debug?</b> Poproś Claude: „Dodaj tryb ?debug według instrukcji projektu. W trybie normalnym nic z tego nie może być widoczne ani wpływać na czasy”.</div>
+</article>
+
+<article id="c2-parametry" class="pill" data-ch="2" data-n="2.7" data-t="Parametry adresu">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.7</div>
+  <h2>Parametry adresu: warunek, identyfikator, źródło</h2>
+  <p class="lead">Ten sam mechanizm, który włącza debug, przekazuje procedurze informacje z zewnątrz: przydział do warunku, identyfikator z panelu badawczego albo kanał rekrutacji.</p>
+<textarea class="src" data-l="JavaScript: parametry adresu">const CONDS = ['A', 'B'];
+const cond = CONDS.includes(params.get('cond'))
+  ? params.get('cond')                                  // wymuszony warunek (testy)
+  : CONDS[Math.floor(Math.random() * CONDS.length)];    // losowanie
+
+const pid = params.get('PROLIFIC_PID') || params.get('pid') || crypto.randomUUID();
+const src = params.get('src') || 'direct';              // np. ?src=fb, ?src=usos
+
+Object.assign(data, { pid, cond, src, t_start: new Date().toISOString(),
+                      ua: navigator.userAgent });</textarea>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th>Parametr</th><th>Do czego</th><th>Przykład</th></tr></thead>
+    <tbody>
+      <tr><td>cond</td><td>wymuszenie warunku przy testach lub osobne linki dla grup</td><td><code>?cond=B</code></td></tr>
+      <tr><td>pid</td><td>identyfikator z panelu; Prolific dopisuje PROLIFIC_PID, inne panele mają własne nazwy</td><td><code>?PROLIFIC_PID=…</code></td></tr>
+      <tr><td>src</td><td>kanał rekrutacji, gdy ten sam link krąży w kilku miejscach</td><td><code>?src=fb</code></td></tr>
+    </tbody>
+  </table></div>
+  <div class="rule"><b>Uwaga metodologiczna:</b> losowanie w przeglądarce przy małym N daje nierówne grupy. Losowanie zrównoważone (licznik w arkuszu) można dodać po stronie Apps Script — wróć do tego po rozdziale 3.</div>
+</article>
+
+<article id="c2-publiczne" class="pill" data-ch="2" data-n="2.8" data-t="Co jest publiczne">
+  <div class="chip">Rozdział 2 · GitHub Pages · 2.8</div>
+  <h2>Co jest publiczne, a co nie</h2>
+  <p class="lead">Zawartość publicznego repozytorium widzi każdy: kod procedury, bodźce i adres skryptu Apps Script zapisany w stałej ENDPOINT.</p>
+  <div class="two">
+    <div><h3>Nigdy w repo</h3><ul>
+      <li>dane uczestników i eksporty z arkusza,</li>
+      <li>hasła, klucze API, tokeny dostępowe,</li>
+      <li>listy e-maili i kody nagród.</li></ul></div>
+    <div class="yes"><h3>Spokojnie w repo</h3><ul>
+      <li>kod procedury i instrukcje,</li>
+      <li>bodźce na wolnej licencji,</li>
+      <li>SPEC.md i README z historią wersji.</li></ul></div>
+  </div>
+  <p>Adresu ENDPOINT nie da się ukryć, więc arkusz chroni się po stronie Apps Script: token, sprawdzenie pól i osobna zakładka na testy (rozdział 3). Bodźce objęte licencją, np. zestawy zdjęć z ograniczeniami, mogą wymagać repozytorium prywatnego.</p>
+  <div class="rule"><b>Plus jawności:</b> link do repozytorium w artykule albo w preregistracji na OSF pokazuje procedurę dokładnie w wersji, którą widzieli uczestnicy.</div>
+</article>
+
+<article id="c3" class="cover" data-ch="3" data-t="Rozdział 3: Apps Script">
+  <div class="band">
+    <div class="num">3</div>
+    <h2>Google Apps Script: arkusz, który zbiera dane</h2>
+    <p class="lead">Apps Script to JavaScript uruchamiany na serwerach Google. Podłączony do arkusza przyjmuje dane wysłane z procedury i dopisuje je jako nowe wiersze.</p>
+  </div>
+  <div class="body">
+    <div class="outcome"><b>Po tym rozdziale masz</b>procedurę z GitHub Pages, która zapisuje każdą osobę w arkuszu, a testy z ?debug odkłada do osobnej zakładki.</div>
+    <ul class="toclist" data-list="3"></ul>
+  </div>
+</article>
+
+<article id="c3-co" class="pill" data-ch="3" data-n="3.1" data-t="Czym jest Apps Script">
+  <div class="chip">Rozdział 3 · Apps Script · 3.1</div>
+  <h2>Czym jest Apps Script</h2>
+  <p class="lead">To środowisko skryptów wbudowane w Google Workspace: kod piszesz w przeglądarce, a Google go przechowuje i uruchamia, także wtedy, gdy twój komputer jest wyłączony.</p>
+  <div class="two">
+    <div class="yes"><h3>Skrypt powiązany z arkuszem</h3><ul>
+      <li>tworzysz go z arkusza: <b>Rozszerzenia → Apps Script</b>,</li>
+      <li>ma bezpośredni dostęp do „swojego” arkusza,</li>
+      <li>do zbierania danych — ten wariant.</li></ul></div>
+    <div><h3>Skrypt samodzielny</h3><ul>
+      <li>tworzysz go na script.google.com,</li>
+      <li>do arkusza odwołuje się przez jego identyfikator,</li>
+      <li>przydaje się, gdy jeden skrypt obsługuje wiele arkuszy.</li></ul></div>
+  </div>
+  <p>W edytorze najważniejsze są trzy miejsca: <b>Pliki</b> (kod), <b>Wykonania</b> (dziennik każdego uruchomienia — tam szukasz błędów) i przycisk <b>Wdróż</b> (pigułka 3.5).</p>
+</article>
+
+<style>
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;margin:8px 0 20px;border-radius:18px;overflow:hidden;border:2px solid var(--c)}
+.side>div{padding:18px 20px}
+.side>div:first-child{background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.side h3{margin:0 0 4px;font-size:22px}
+.side h3 code{font-size:22px}
+.side .where{font-size:13.5px;font-weight:600;color:var(--c);margin-bottom:8px}
+.side ul{margin:0;padding-left:20px}
+</style>
+<article id="c3-pliki" class="pill" data-ch="3" data-n="3.2" data-t="Pliki .gs i .html">
+  <div class="chip">Rozdział 3 · Apps Script · 3.2</div>
+  <h2>Pliki .gs i .html</h2>
+  <p class="lead">Projekt Apps Script ma dwa rodzaje plików, które działają w dwóch różnych miejscach: na serwerze Google i w przeglądarce uczestnika.</p>
+  <div class="side">
+    <div><h3><code>Code.gs</code></h3><div class="where">działa na serwerze Google</div><ul>
+      <li>ma dostęp do Arkuszy, Dysku i Gmaila,</li>
+      <li>funkcje <code>doGet</code> i <code>doPost</code> odpowiadają na wejścia z internetu,</li>
+      <li>uczestnik nigdy nie widzi tego kodu.</li></ul></div>
+    <div><h3><code>Index.html</code></h3><div class="where">działa w przeglądarce uczestnika</div><ul>
+      <li>zwykły HTML, CSS i JavaScript,</li>
+      <li>serwowany przez <code>HtmlService</code>,</li>
+      <li>z serwerem rozmawia przez <code>google.script.run</code>.</li></ul></div>
+  </div>
+  <div class="rule"><b>W tym kursie</b> procedura (HTML) mieszka na GitHub Pages, więc w Apps Script potrzebny jest tylko plik .gs. Plików .html używa wariant „wszystko w Apps Script” z pigułki 3.8.</div>
+</article>
+
+<style>
+.sheet{border-collapse:collapse;font:13.5px/1.4 Inter,sans-serif;margin:8px 0 6px;min-width:620px}
+.sheet th,.sheet td{border:1px solid var(--line);padding:6px 10px;text-align:left;white-space:nowrap}
+.sheet thead th{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.sheet td.rn,.sheet th.rn{background:var(--pan);color:var(--mut);text-align:center;width:36px}
+.tabs{display:flex;gap:4px;margin-top:-1px}
+.tabs span{border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:5px 14px;font-size:13px;color:var(--mut)}
+.tabs span.on{background:var(--bg);color:var(--ink);font-weight:600;border-bottom:3px solid var(--c)}
+</style>
+<article id="c3-arkusz" class="pill" data-ch="3" data-n="3.3" data-t="Arkusz jako baza danych">
+  <div class="chip">Rozdział 3 · Apps Script · 3.3</div>
+  <h2>Arkusz jako baza danych</h2>
+  <p class="lead">Arkusz to tabela: jeden wiersz = jeden uczestnik, jedna kolumna = jedna zmienna. Nagłówki może tworzyć sam skrypt.</p>
+  <div class="scroll"><table class="sheet">
+    <thead><tr><th class="rn"></th><th>serverTime</th><th>pid</th><th>cond</th><th>debug</th><th>t_start</th><th>q1_zgoda</th><th>rt_mean_ms</th></tr></thead>
+    <tbody>
+      <tr><td class="rn">2</td><td>2027-01-12 10:41</td><td>a71c…</td><td>A</td><td>FALSE</td><td>2027-01-12T09:33</td><td>5</td><td>612</td></tr>
+      <tr><td class="rn">3</td><td>2027-01-12 10:58</td><td>0be4…</td><td>B</td><td>FALSE</td><td>2027-01-12T09:47</td><td>3</td><td>587</td></tr>
+      <tr><td class="rn">4</td><td>2027-01-12 11:06</td><td>93fd…</td><td>B</td><td>FALSE</td><td>2027-01-12T09:55</td><td>6</td><td>644</td></tr>
+    </tbody>
+  </table>
+  <div class="tabs"><span class="on">dane</span><span>debug</span><span>proby</span><span>analizy</span></div></div>
+  <p class="small">Dane w tabeli są przykładowe.</p>
+  <ul>
+    <li><b>Zakładki dane i debug</b> rozdzielają prawdziwe dane od testów; skrypt wybiera zakładkę po polu <code>debug</code>.</li>
+    <li><b>Nie edytuj ręcznie zakładki dane</b> w trakcie zbierania. Analizy rób w osobnych zakładkach albo w kopii pliku.</li>
+    <li><b>Dane próba po próbie</b> (np. 120 czasów reakcji) zapisz albo jako tekst JSON w jednej komórce, albo w osobnej zakładce w formacie długim: pid, nr próby, bodziec, czas.</li>
+  </ul>
+</article>
+
+<article id="c3-dopost" class="pill" data-ch="3" data-n="3.4" data-t="Kod, który przyjmuje dane">
+  <div class="chip">Rozdział 3 · Apps Script · 3.4</div>
+  <h2>Kod, który przyjmuje dane</h2>
+  <p class="lead">Funkcja doPost uruchamia się przy każdym wysłaniu danych. Ten kod sprawdza token, wybiera zakładkę, dopasowuje kolumny do pól i dopisuje wiersz.</p>
+  <p>W arkuszu: <b>Rozszerzenia → Apps Script</b>, zastąp zawartość pliku Code.gs poniższym kodem i zapisz.</p>
+<textarea class="src" data-l="Code.gs">const DATA_SHEET = 'dane';
+const DEBUG_SHEET = 'debug';
+const TOKEN = 'zmien-mnie';          // ten sam napis co w index.html
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);              // kolejka, gdy kilka osób kończy naraz
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (data.token !== TOKEN) return out_({ status: 'error', msg: 'token' });
+    delete data.token;
+
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const name = data.debug ? DEBUG_SHEET : DATA_SHEET;
+    const sheet = ss.getSheetByName(name) || ss.insertSheet(name);
+    data.serverTime = new Date();
+
+    // nagłówki: istniejące + nowe pola dopisane na końcu
+    let headers = sheet.getLastRow()
+      ? sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0] : [];
+    const fresh = Object.keys(data).filter(k => !headers.includes(k));
+    if (fresh.length) {
+      headers = headers.concat(fresh);
+      sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+    }
+
+    const row = headers.map(h => {
+      const v = data[h];
+      if (v === undefined) return '';
+      return (typeof v === 'object' && !(v instanceof Date)) ? JSON.stringify(v) : v;
+    });
+    sheet.appendRow(row);
+    return out_({ status: 'ok' });
+  } catch (err) {
+    return out_({ status: 'error', msg: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function doGet() {                   // test: otwórz adres /exec w przeglądarce
+  return out_({ status: 'alive' });
+}
+
+function out_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</textarea>
+  <div class="gloss">
+    <div><b>LockService</b><span>Gdy dwie osoby kończą w tej samej sekundzie, zapisy idą po kolei i nie nadpisują się.</span></div>
+    <div><b>TOKEN</b><span>Odsiewa przypadkowe wywołania. To nie hasło — jest widoczny w kodzie strony.</span></div>
+    <div><b>Nagłówki</b><span>Nowe pole w obiekcie data automatycznie dostaje nową kolumnę na końcu.</span></div>
+    <div><b>doGet</b><span>Wejście na adres /exec w przeglądarce zwraca „alive” — najprostszy test wdrożenia.</span></div>
+  </div>
+</article>
+
+<style>
+.vers{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:10px 0 18px}
+.vers>div{border-radius:16px;padding:16px 18px;background:var(--pan)}
+.vers h3{margin:0 0 10px;font-size:17px}
+.vrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.vrow span{border-radius:8px;padding:6px 10px;font-size:13.5px;font-weight:600;border:2px solid var(--line);background:var(--bg)}
+.vrow span.live{border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+.vers p{margin:10px 0 0;font-size:14.5px}
+@media(max-width:620px){.vers{grid-template-columns:1fr}}
+</style>
+<article id="c3-wdrozenie" class="pill" data-ch="3" data-n="3.5" data-t="Wdrożenie aplikacji internetowej">
+  <div class="chip">Rozdział 3 · Apps Script · 3.5</div>
+  <h2>Wdrożenie: z kodu robi się adres</h2>
+  <p class="lead">Wdrożenie publikuje zamrożoną wersję skryptu jako aplikację internetową z adresem kończącym się na /exec. Bez wdrożenia kod istnieje tylko w edytorze.</p>
+  <ol class="steps">
+    <li><div><kbd>Wdróż</kbd> → <kbd>Nowe wdrożenie</kbd> → ikona koła zębatego → <kbd>Aplikacja internetowa</kbd>.</div></li>
+    <li><div>Opis: <code>v1</code>. <b>Wykonaj jako:</b> <kbd>Ja</kbd>. <b>Kto ma dostęp:</b> <kbd>Każdy</kbd> (uczestnicy nie logują się do Google).</div></li>
+    <li><div><kbd>Wdróż</kbd> → <kbd>Autoryzuj dostęp</kbd> → wybierz konto. Przy komunikacie, że Google nie zweryfikował aplikacji: <kbd>Zaawansowane</kbd> → <kbd>Przejdź do…</kbd> → <kbd>Zezwól</kbd>. To twój własny skrypt, więc to normalny krok.</div></li>
+    <li><div>Skopiuj <b>URL aplikacji internetowej</b> (…/exec) i wklej go w index.html jako ENDPOINT.</div></li>
+    <li><div>Otwórz ten adres w przeglądarce: odpowiedź <code>{"status":"alive"}</code> oznacza, że wdrożenie działa.</div></li>
+  </ol>
+  <div class="vers">
+    <div><h3>Edytor i adres /dev</h3><div class="vrow"><span>kod po każdym zapisie</span></div><p>/dev działa zawsze na najnowszym kodzie, ale tylko dla zalogowanych edytorów skryptu. Do szybkich testów, nie dla uczestników.</p></div>
+    <div><h3>Wersje i adres /exec</h3><div class="vrow"><span>wersja 1</span><span>wersja 2</span><span class="live">wersja 3 ← /exec</span></div><p>/exec wskazuje jedną wybraną wersję. Zapisanie kodu niczego tu nie zmienia.</p></div>
+  </div>
+  <div class="trap"><b>Najczęstsza pułapka:</b> po zmianie kodu wybierz <kbd>Wdróż</kbd> → <kbd>Zarządzaj wdrożeniami</kbd> → ołówek → Wersja: <kbd>Nowa wersja</kbd> → <kbd>Wdróż</kbd>. Adres /exec zostaje ten sam. „Nowe wdrożenie” tworzy nowy adres, a procedura dalej wysyła dane na stary.</div>
+  <p><b>Konta uczelniane:</b> administrator domeny może blokować opcję „Każdy” — widać wtedy tylko „Każdy w domenie”, a osoby spoza uczelni nie wyślą danych. Wtedy porozmawiaj z działem IT albo inspektorem ochrony danych o koncie, które na to pozwala.</p>
+</article>
+
+<article id="c3-wysylanie" class="pill" data-ch="3" data-n="3.6" data-t="Wysyłanie danych z procedury">
+  <div class="chip">Rozdział 3 · Apps Script · 3.6</div>
+  <h2>Wysyłanie danych z procedury</h2>
+  <p class="lead">Po stronie procedury wystarczy jedna funkcja: wysyła obiekt data na adres /exec, ponawia próbę przy błędzie i trzyma kopię awaryjną w przeglądarce.</p>
+<textarea class="src" data-l="JavaScript w index.html: sendData">const ENDPOINT = 'https://script.google.com/macros/s/AKfy…/exec';
+const TOKEN = 'zmien-mnie';                  // ten sam co w Code.gs
+
+async function sendData(payload, tries = 3) {
+  const body = JSON.stringify({ ...payload, token: TOKEN });
+  try { localStorage.setItem('backup_' + payload.pid, body); } catch (e) {}
+
+  for (let i = 1; i <= tries; i++) {
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // bez preflight CORS
+        body
+      });
+      const out = await res.json();
+      if (out.status === 'ok') return true;
+      console.warn('Odpowiedź serwera:', out);
+    } catch (e) {
+      console.warn('Próba ' + i + ' nieudana', e);
+    }
+    await new Promise(r => setTimeout(r, 1500 * i));     // 1,5 s, 3 s, 4,5 s
+  }
+  return false;
+}</textarea>
+<textarea class="src" data-l="Użycie na ostatnim ekranie">async function finish() {
+  show('zapis');                           // ekran „Zapisuję odpowiedzi…”
+  data.t_end = new Date().toISOString();
+  const ok = await sendData(data);
+  show(ok ? 'koniec' : 'blad-zapisu');     // na błędzie: kod uczestnika i prośba o kontakt
+}</textarea>
+  <ul>
+    <li><b>Dlaczego text/plain:</b> przy application/json przeglądarka najpierw wysyła zapytanie wstępne CORS, którego Apps Script nie obsługuje. Apps Script i tak odczyta treść jako tekst JSON.</li>
+    <li><b>Jeśli mimo to pojawi się błąd CORS,</b> dodaj <code>mode: 'no-cors'</code>. Zapis zadziała, ale procedura nie dostanie potwierdzenia, więc traktuj brak błędu jako sukces.</li>
+    <li><b>Długie procedury wysyłaj etapami</b> (pole <code>stage</code>: blok1, blok2…), żeby nie tracić danych osób, które odpadły w połowie.</li>
+  </ul>
+</article>
+
+<article id="c3-test" class="pill" data-ch="3" data-n="3.7" data-t="Test całego łańcucha">
+  <div class="chip">Rozdział 3 · Apps Script · 3.7</div>
+  <h2>Test całego łańcucha</h2>
+  <p class="lead">Testuj od końca: najpierw sam skrypt, potem połączenie, na końcu pełny przebieg w normalnym tempie.</p>
+  <ul class="check">
+    <li><label><input type="checkbox" id="k3-1"><span>Adres /exec w przeglądarce zwraca {"status":"alive"}.</span></label></li>
+    <li><label><input type="checkbox" id="k3-2"><span>Przebieg z ?debug (panelem do końca) dodaje wiersz w zakładce debug.</span></label></li>
+    <li><label><input type="checkbox" id="k3-3"><span>Każda zmienna z SPEC.md ma kolumnę i sensowną wartość.</span></label></li>
+    <li><label><input type="checkbox" id="k3-4"><span>Przebieg bez ?debug na telefonie i komputerze trafia do zakładki dane; te wiersze usuwam przed startem.</span></label></li>
+    <li><label><input type="checkbox" id="k3-5"><span>Pilotaż na kilku osobach; w Wykonaniach Apps Script brak błędów.</span></label></li>
+  </ul>
+  <p>Gdy coś nie działa, zbierz dwa komunikaty i przekaż je Claude w projekcie:</p>
+<textarea class="src" data-l="Prompt: diagnoza zapisu" data-k="prompt">Procedura nie zapisuje danych w arkuszu.
+Błąd z konsoli przeglądarki (F12 → Console): (wklej tutaj)
+Wpis z Wykonań w edytorze Apps Script: (wklej tutaj)
+Aktualne index.html i Code.gs są w wiedzy projektu.
+Znajdź przyczynę i podaj poprawkę; napisz też, czy trzeba utworzyć nową wersję wdrożenia.</textarea>
+</article>
+
+<article id="c3-htmlservice" class="pill" data-ch="3" data-n="3.8" data-t="Wariant: wszystko w Apps Script">
+  <div class="chip">Rozdział 3 · Apps Script · 3.8</div>
+  <h2>Wariant: wszystko w Apps Script</h2>
+  <p class="lead">Procedurę można też serwować bezpośrednio z Apps Script: plik .html plus funkcja doGet, bez GitHub Pages. Technicznie prościej, ale wygodniej rozwija się wersję hybrydową.</p>
+<textarea class="src" data-l="Code.gs">function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Badanie')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function saveData(obj) {                 // wywoływana z przeglądarki
+  const sheet = SpreadsheetApp.getActive()
+    .getSheetByName(obj.debug ? 'debug' : 'dane');
+  sheet.appendRow([new Date(), obj.pid, obj.cond, JSON.stringify(obj)]);
+  return 'ok';
+}</textarea>
+<textarea class="src" data-l="Index.html (fragment skryptu)">&lt;script&gt;
+  // ?debug: w Apps Script strona działa w ramce, więc location.search nie działa
+  google.script.url.getLocation(loc =&gt; {
+    const DEBUG = 'debug' in loc.parameter;
+    start(DEBUG);
+  });
+
+  function finish() {
+    google.script.run
+      .withSuccessHandler(() =&gt; show('koniec'))
+      .withFailureHandler(() =&gt; show('blad-zapisu'))
+      .saveData(data);
+  }
+&lt;/script&gt;</textarea>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th></th><th class="win">GitHub Pages + Apps Script</th><th>Tylko Apps Script</th></tr></thead>
+    <tbody>
+      <tr><td>Adres</td><td class="win">krótki, github.io</td><td>długi, script.google.com</td></tr>
+      <tr><td>Historia</td><td class="win">każdy commit, pełne porównania zmian</td><td>numerowane wersje wdrożeń</td></tr>
+      <tr><td>Zapis</td><td class="win">fetch na /exec</td><td>google.script.run, bez kłopotów z CORS</td></tr>
+      <tr><td>Wygląd</td><td class="win">pełna kontrola</td><td>strona w ramce; na kontach prywatnych nad nią baner Google</td></tr>
+      <tr><td>Kiedy</td><td class="win">większość badań</td><td>szybki pilotaż, ankieta wewnętrzna</td></tr>
+    </tbody>
+  </table></div>
+</article>
+
+<article id="c3-limity" class="pill" data-ch="3" data-n="3.9" data-t="Limity, bezpieczeństwo, RODO">
+  <div class="chip">Rozdział 3 · Apps Script · 3.9</div>
+  <h2>Limity, bezpieczeństwo, RODO</h2>
+  <p class="lead">Ten układ dobrze obsługuje typowe badania online liczone w setkach i tysiącach osób, jeśli znasz kilka ograniczeń.</p>
+  <div class="gloss">
+    <div><b>Równoczesność</b><span>Apps Script ma limit jednoczesnych wykonań (około 30 na użytkownika). LockService ustawia zapisy w kolejce; przy setkach osób na minutę rozważ wysyłkę etapami albo dedykowaną bazę.</span></div>
+    <div><b>Rozmiar</b><span>Jeden arkusz mieści do 10 mln komórek. Dane próba po próbie zużywają je szybko — planuj format długi z rozsądkiem.</span></div>
+    <div><b>Dostęp</b><span>Arkusz udostępniaj tylko zespołowi. Po zakończeniu zbierania zarchiwizuj wdrożenie (Zarządzaj wdrożeniami → Archiwizuj), żeby nikt nie dopisywał wierszy.</span></div>
+    <div><b>Dane osobowe</b><span>Dane leżą na serwerach Google na koncie właściciela skryptu. Zbieraj minimum, nie łącz odpowiedzi z imionami i e-mailami w jednym arkuszu, opisz to w informacji dla uczestnika i uzgodnij z komisją etyczną oraz IOD.</span></div>
+  </div>
+  <p>Aktualne limity Google publikuje na stronie <a href="https://developers.google.com/apps-script/guides/services/quotas">Apps Script quotas</a>; zmieniają się z czasem i zależą od typu konta.</p>
+</article>
+
+<style>
+.flow6{list-style:none;padding:0;margin:10px 0 24px;display:grid;gap:8px;counter-reset:s}
+.flow6 li{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1fr) minmax(0,.7fr);gap:14px;align-items:center;border-radius:12px;padding:12px 14px;background:color-mix(in srgb,var(--k) 11%,var(--bg));counter-increment:s;max-width:none}
+.flow6 li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-weight:600}
+.flow6 b{display:block}
+.flow6 small{color:var(--mut);font-size:13.5px}
+.flow6 .out{font-weight:600}
+.flow6 .pp{font-size:13px;color:var(--mut);text-align:right}
+@media(max-width:640px){.flow6 li{grid-template-columns:44px minmax(0,1fr)}.flow6 .out,.flow6 .pp{grid-column:2;text-align:left}}
+</style>
+<article id="sciagawka" data-ch="4" data-t="Ściągawka">
+  <div class="chip">Podsumowanie</div>
+  <h2>Ściągawka: cały workflow</h2>
+  <p class="lead">Sześć etapów, każdy z konkretnym wynikiem. Zanim przejdziesz dalej, upewnij się, że wynik poprzedniego etapu naprawdę istnieje.</p>
+  <ol class="flow6">
+    <li style="--k:var(--c1)"><div><b>Koncepcja</b><small>Projekt Claude, wiedza, instrukcje</small></div><div class="out">SPEC.md</div><div class="pp">1.1–1.4</div></li>
+    <li style="--k:var(--c1)"><div><b>Kod</b><small>nowy czat w projekcie</small></div><div class="out">index.html z ?debug</div><div class="pp">1.5–1.7</div></li>
+    <li style="--k:var(--c2)"><div><b>Publikacja</b><small>repozytorium + Pages</small></div><div class="out">adres github.io</div><div class="pp">2.3–2.5</div></li>
+    <li style="--k:var(--c3)"><div><b>Baza</b><small>arkusz + Code.gs + wdrożenie</small></div><div class="out">adres /exec</div><div class="pp">3.3–3.5</div></li>
+    <li style="--k:var(--c3)"><div><b>Połączenie</b><small>ENDPOINT i TOKEN w index.html</small></div><div class="out">wiersze w arkuszu</div><div class="pp">3.6</div></li>
+    <li style="--k:var(--acc)"><div><b>Test</b><small>?debug, potem pilotaż</small></div><div class="out">czysta zakładka dane</div><div class="pp">3.7</div></li>
+  </ol>
+  <h3>Typowe błędy i ich przyczyny</h3>
+  <div class="scroll"><table class="cmp stack">
+    <thead><tr><th>Objaw</th><th>Przyczyna</th><th>Co zrobić</th></tr></thead>
+    <tbody>
+      <tr><td>Strona pokazuje starą wersję</td><td>publikacja jeszcze trwa albo pamięć podręczna</td><td>sprawdź Actions; Ctrl+F5 lub ?v=2</td></tr>
+      <tr><td>Błąd 404 na github.io</td><td>Pages wyłączone, zła ścieżka lub wielkość liter</td><td>Settings → Pages; nazwa folderu</td></tr>
+      <tr><td>Zmiany w Code.gs nie działają</td><td>brak nowej wersji wdrożenia</td><td>Zarządzaj wdrożeniami → Nowa wersja</td></tr>
+      <tr><td>Błąd CORS w konsoli</td><td>application/json albo adres /dev</td><td>text/plain i adres /exec</td></tr>
+      <tr><td>Odpowiedź HTML zamiast JSON</td><td>dostęp inny niż „Każdy” albo błąd w skrypcie</td><td>ustawienia wdrożenia; Wykonania</td></tr>
+      <tr><td>Kolumny się przesuwają</td><td>ręczna edycja nagłówków</td><td>nie ruszaj wiersza 1 w zakładce dane</td></tr>
+      <tr><td>Testy mieszają się z danymi</td><td>brak pola debug</td><td>debug: true kieruje do zakładki debug</td></tr>
+    </tbody>
+  </table></div>
+</article>
+
+<div class="pager">
+  <button id="prev"><small>Wstecz</small><span id="prevt"></span></button>
+  <button id="next"><small>Dalej</small><span id="nextt"></span></button>
+</div>
+<p class="keys">Strzałki ← → przełączają pigułki.</p>
+</main>
+</div>
+
+<script>
+{
+  const KEY = 'kurs-procedury-v1';
+  const arts = [...document.querySelectorAll('main article')];
+  const pills = arts.filter(a => a.classList.contains('pill'));
+  const chNames = { 1: 'Claude', 2: 'GitHub Pages', 3: 'Apps Script' };
+  let st = { read: [], checks: {} };
+  try { st = Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // code blocks from textareas
+  document.querySelectorAll('textarea.src').forEach(ta => {
+    const box = document.createElement('div');
+    box.className = 'code' + (ta.dataset.k === 'prompt' ? ' prompt' : '');
+    box.innerHTML = '<div class="hd"><span></span><button type="button">Kopiuj</button></div><pre><code></code></pre>';
+    box.querySelector('span').textContent = ta.dataset.l || 'Kod';
+    box.querySelector('code').textContent = ta.value.replace(/\s+$/, '');
+    const btn = box.querySelector('button');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(ta.value.replace(/\s+$/, '')); btn.textContent = 'Skopiowano'; }
+      catch (e) { btn.textContent = 'Zaznacz i skopiuj ręcznie'; }
+      setTimeout(() => btn.textContent = 'Kopiuj', 2200);
+    });
+    ta.replaceWith(box);
+  });
+
+  // table of contents
+  const toc = document.getElementById('toc');
+  let html = '<a href="#start" data-id="start"><b></b>Start</a>';
+  [1, 2, 3].forEach(c => {
+    html += `<h3 style="--c:var(--c${c})"><i></i>Rozdział ${c} · ${chNames[c]}</h3>`;
+    arts.filter(a => a.dataset.ch == c).forEach(a => {
+      html += `<a href="#${a.id}" data-id="${a.id}" style="--c:var(--c${c})"><b>${esc(a.dataset.n || '')}</b>${esc(a.dataset.n ? a.dataset.t : 'Wprowadzenie')}<s></s></a>`;
+    });
+  });
+  html += '<h3 style="--c:var(--acc)"><i></i>Na koniec</h3><a href="#sciagawka" data-id="sciagawka" style="--c:var(--acc)"><b></b>Ściągawka</a>';
+  toc.innerHTML = html;
+
+  // chapter cover lists
+  document.querySelectorAll('.toclist').forEach(ul => {
+    ul.innerHTML = pills.filter(p => p.dataset.ch === ul.dataset.list)
+      .map(p => `<li><button data-go="${p.id}"><b>${esc(p.dataset.n)}</b><span>${esc(p.dataset.t)}</span></button></li>`).join('');
+  });
+
+  // checkboxes
+  document.querySelectorAll('.check input').forEach(cb => {
+    cb.checked = !!st.checks[cb.id];
+    cb.addEventListener('change', () => { st.checks[cb.id] = cb.checked; save(); });
+  });
+
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const label = a => a.dataset.n ? a.dataset.n + ' ' + a.dataset.t : a.dataset.t;
+  let cur = arts[0];
+
+  function paint() {
+    toc.querySelectorAll('a').forEach(l => {
+      l.toggleAttribute('aria-current', l.dataset.id === cur.id);
+      const s = l.querySelector('s');
+      if (s) s.textContent = st.read.includes(l.dataset.id) ? '✓' : '';
+    });
+    const n = pills.filter(p => st.read.includes(p.id)).length;
+    document.getElementById('pbar').style.width = (100 * n / pills.length) + '%';
+    document.getElementById('ptxt').textContent = n + ' z ' + pills.length + ' pigułek';
+  }
+
+  function go(id) {
+    const a = arts.find(x => x.id === id) || arts[0];
+    arts.forEach(x => x.hidden = x !== a);
+    cur = a;
+    if (a.classList.contains('pill') && !st.read.includes(a.id)) { st.read.push(a.id); save(); }
+    const i = arts.indexOf(a);
+    const p = arts[i - 1], q = arts[i + 1];
+    prev.hidden = !p; next.hidden = !q;
+    if (p) document.getElementById('prevt').textContent = label(p);
+    if (q) document.getElementById('nextt').textContent = label(q);
+    document.querySelector('.pager').style.setProperty('--c', getComputedStyle(a).getPropertyValue('--c'));
+    paint();
+    toc.classList.remove('open');
+    document.getElementById('tocbtn').setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, 0);
+  }
+
+  const nav = id => { if (location.hash === '#' + id) go(id); else location.hash = id; };
+  prev.addEventListener('click', () => { const i = arts.indexOf(cur); if (i > 0) nav(arts[i - 1].id); });
+  next.addEventListener('click', () => { const i = arts.indexOf(cur); if (i < arts.length - 1) nav(arts[i + 1].id); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b && !b.closest('#debug-panel')) nav(b.dataset.go); });
+  addEventListener('hashchange', () => go(location.hash.slice(1)));
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,textarea,select,button') && e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowRight') next.click();
+    if (e.key === 'ArrowLeft') prev.click();
+  });
+  document.getElementById('tocbtn').addEventListener('click', e => {
+    const open = toc.classList.toggle('open');
+    e.currentTarget.setAttribute('aria-expanded', String(open));
+  });
+
+  go(location.hash.slice(1) || 'start');
+}
+</script>
+</body>
+</html>
