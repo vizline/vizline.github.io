@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kompendium: ocena użytkowników AI</title>
+<meta name="claude:search" content="Interaktywne kompendium w języku polskim o tym, jak ludzie oceniają osoby korzystające z generatywnej sztucznej inteligencji. Siedem rozdziałów krótkich pigułek wiedzy z testami po każdej, cytowaniami z dymkami APA, bibliografią z opisami źródeł, słowniczkiem terminów polsko-angielskich, trybem egzaminu i śledzeniem postępów. Podręcznik, kurs online, e-learning z psychologii społecznej.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111318);--ink:light-dark(#15171c,#e9ebef);--soft:light-dark(#596070,#a3a9b6);--line:light-dark(#e2e5ea,#2b2f38);--tint:light-dark(#f3f5f8,#1a1d24);--acc:light-dark(#b3122e,#ff6b7d);--sup:light-dark(#0b4f8a,#86b9ec);--ok:light-dark(#1d6b3a,#6fd08f);--bad:light-dark(#b3122e,#ff6b7d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:650;line-height:1.12;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3.2vw,36px)}
+h3{font-size:clamp(21px,2.4vw,26px)}
+a{color:var(--sup)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--sup)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:46px;width:100%}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding-block:10px}
+.brand{font-family:Literata,serif;font-weight:650;font-size:19px;text-decoration:none;color:var(--ink);margin-right:auto}
+nav.main{display:flex;gap:4px;flex-wrap:wrap}
+nav.main a{text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;font-weight:600;font-size:16px}
+nav.main a[aria-current=page]{background:var(--tint);color:var(--acc)}
+main{padding-block:28px 64px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;margin-bottom:36px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px;color:var(--soft);max-width:60ch;margin:14px 0 0}
+.nums{display:flex;flex-wrap:wrap;gap:18px 28px;margin:22px 0}
+.nums div{font-size:15px;color:var(--soft)}
+.nums b{display:block;font-family:Literata,serif;font-size:34px;color:var(--ink);line-height:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cta{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;padding:10px 18px;border-radius:10px;min-height:44px}
+.ghost{text-decoration:none;display:inline-flex;align-items:center;border:1px solid var(--line);color:var(--ink);padding:10px 18px;border-radius:10px;min-height:44px;font-weight:600}
+.model{background:var(--sup);color:#fff;border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.model .stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;position:relative}
+@media(max-width:620px){.model .stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stage{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:12px;text-decoration:none;color:#fff;display:block;position:relative}
+.stage:hover{background:rgba(255,255,255,.18)}
+.stage b{display:block;font-family:Literata,serif;font-size:clamp(15px,1.45vw,19px);margin:2px 0 6px;hyphens:auto;overflow-wrap:anywhere}
+.stage small{opacity:.8;font-size:13px}
+.stage ul{margin:0;padding-left:16px;font-size:14px;line-height:1.4}
+.model .mods{margin-top:10px;border:1px dashed rgba(255,255,255,.5);border-radius:12px;padding:10px 12px;font-size:14px;display:block;color:#fff;text-decoration:none}
+.model .actor{margin-top:10px;background:var(--acc);border-radius:12px;padding:10px 12px;font-size:14px;display:block;color:#fff;text-decoration:none}
+.model .cap{font-size:13px;opacity:.85;margin:0 0 10px}
+.chgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.chcard{border:1px solid var(--line);border-radius:14px;padding:18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.chcard:hover{border-color:var(--sup)}
+.chcard .k{color:var(--acc);font-weight:700;font-size:15px}
+.chcard p{margin:0;color:var(--soft);font-size:15px}
+.meter{height:8px;border-radius:4px;background:var(--tint);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok)}
+.chapter{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:900px){.chapter{grid-template-columns:minmax(0,1fr)}}
+aside.toc{position:sticky;top:84px;font-size:15px}
+@media(max-width:900px){aside.toc{position:static}}
+aside.toc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+aside.toc a{display:flex;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);padding:6px 8px;border-radius:8px}
+aside.toc a:hover{background:var(--tint)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--line);transform:translateY(1px)}
+.dot.part{border-color:var(--sup)}.dot.full{background:var(--ok);border-color:var(--ok)}
+article{max-width:760px}
+.eyebrow{color:var(--acc);font-weight:700;font-size:16px;margin:0 0 6px}
+.pill{border-top:1px solid var(--line);padding-top:30px;margin-top:34px}
+.pill h3{margin-bottom:12px}
+.body p,.body li{max-width:68ch}
+.body i[lang=en]{color:var(--soft)}
+a.cite{color:var(--sup);text-decoration:underline dotted;text-underline-offset:3px;font-weight:600}
+.terms{background:var(--tint);border-radius:12px;padding:14px 16px;margin:18px 0;font-size:15.5px}
+.terms h4{margin:0 0 6px;font-size:15px}
+.terms dl{margin:0;display:grid;gap:8px}
+.terms dt{font-weight:700}
+.terms dd{margin:0;color:var(--soft)}
+.badge{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:1px 9px;margin-left:6px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap}
+.b-u{color:var(--ok)}.b-s{color:var(--sup)}.b-p{color:var(--acc)}
+.quiz{border:2px solid var(--sup);border-radius:14px;padding:16px 18px;margin-top:18px}
+.quiz>h4{margin:0 0 4px;font-size:17px;color:var(--sup)}
+.q{padding:12px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q p.qt{font-weight:600;margin:0 0 8px}
+.opts{display:grid;gap:6px}
+.opts button{text-align:left;justify-content:flex-start;display:flex;gap:10px;align-items:baseline;font-size:16px}
+.opts button .l{flex:none;font-weight:700;color:var(--soft)}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
+.opts button:disabled{cursor:default}
+.expl{margin:8px 0 0;font-size:15.5px;padding:10px 12px;border-radius:10px;background:var(--tint)}
+.expl b.okt{color:var(--ok)}.expl b.badt{color:var(--bad)}
+.small{font-size:14px;color:var(--soft)}
+.linkbtn{border:0;background:none;color:var(--sup);padding:4px 0;min-height:32px;text-decoration:underline;font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:40px;border-top:1px solid var(--line);padding-top:20px}
+#tip{position:fixed;z-index:50;max-width:min(440px,calc(100vw - 16px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--sup);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:14px 16px;font-size:15px;line-height:1.45;display:none}
+#tip .apa{font-size:14.5px;margin:0 0 8px}
+#tip .m{font-size:13.5px;color:var(--soft);margin:0 0 8px}
+#tip p{margin:0 0 6px}
+#tip .hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.filters input{flex:1 1 260px;width:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed=true]{background:var(--sup);color:#fff;border-color:var(--sup)}
+.bib{list-style:none;padding:0;margin:0}
+.bib li{border-bottom:1px solid var(--line);padding:14px 0}
+.bib a.t{color:var(--ink);text-decoration:none;display:block}
+.bib a.t:hover .apa{color:var(--sup)}
+.bib .apa{font-size:16px}
+.bib .o{color:var(--soft);font-size:15px;margin:4px 0 0}
+.detail{max-width:820px}
+.meta{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;font-size:15.5px;margin:18px 0;padding:14px 16px;background:var(--tint);border-radius:12px}
+.meta dt{color:var(--soft)}.meta dd{margin:0;overflow-wrap:anywhere}
+.warn{border-left:4px solid var(--acc);padding:10px 14px;background:var(--tint);border-radius:0 10px 10px 0;font-size:15.5px}
+details{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td i{color:var(--soft)}
+.big{font-family:Literata,serif;font-size:56px;line-height:1;color:var(--acc)}
+.cards2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px;align-items:start}
+@media(max-width:800px){.cards2{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:12px}
+.bars a{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:4px 12px;text-decoration:none;color:var(--ink);font-size:15.5px}
+.bars .meter{grid-column:1/-1}
+.exam{max-width:760px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin:8px 0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--soft);font-size:14px}
+mark{background:color-mix(in srgb,var(--acc) 18%,transparent);color:inherit}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="#start">Ocena użytkowników AI</a>
+ <nav class="main" id="nav">
+  <a href="#start">Start</a><a href="#r1">Rozdziały</a><a href="#bibliografia">Bibliografia</a><a href="#slowniczek">Słowniczek</a><a href="#postepy">Postępy</a><a href="#egzamin">Egzamin</a>
+ </nav>
+</div></header>
+<main class="wrap" id="app"><p>Ładowanie kompendium…</p></main>
+<footer class="wrap">Kompendium powstało na podstawie sejfu Obsidian „GenAI User Perception” (synteza trzech raportów AI zweryfikowana w OpenAlex w grudniu 2026 r.). Uwzględnia wyłącznie źródła zweryfikowane oraz klasyczne prace teoretyczne. 52 niezweryfikowane tropy z sejfu pominięto. Streszczenia są parafrazami, a nie cytatami. Postępy zapisują się w tej przeglądarce.</footer>
+<div id="tip" role="tooltip"></div>
+<script src="dane.js"></script>
+<script>
+{
+const D=window.DANE;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='kompendium-genai-v1';
+let S={ans:{},exam:null};
+const Q={},PILL={},ORDER=[];
+D.ch.forEach(c=>c.p.forEach(p=>{PILL[p.id]={p,c};p.q.forEach((q,i)=>{const id=p.id+'.'+i;Q[id]={q,p,c,id};ORDER.push(id)})}));
+const GL={};D.gl.forEach(g=>GL[g.pl]=g);
+const KIND={emp:'Badanie empiryczne',rev:'Przegląd / rama teoretyczna',cls:'Klasyka teorii'};
+const STAT={u:'ustalony',s:'spotykany',p:'propozycja tłumaczenia'};
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function hash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function perm(id,n){const a=[...Array(n).keys()];let h=hash(id);for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function cite(k,narr){const s=D.src[k];if(!s)return k;return `<a class="cite" href="#zrodlo-${k}" data-k="${k}">${esc(s.a)}${narr?' ('+esc(s.y)+')':', '+esc(s.y)}</a>`}
+function rich(h){return h.replace(/\{(@?)([a-z0-9;]+)\}/g,(m,n,ks)=>n?ks.split(';').map(k=>cite(k,1)).join(', '):'('+ks.split(';').map(k=>cite(k,0)).join('; ')+')').replace(/\(\(([^)]+)\)\)/g,'(<i lang="en">$1</i>)')}
+function pillStats(p){let n=p.q.length,ok=0,any=0;p.q.forEach((_,i)=>{const a=S.ans[p.id+'.'+i];if(a){any++;if(a.c&&!a.open)ok++}});return{n,ok,any}}
+function chStats(c){let n=0,ok=0;c.p.forEach(p=>{const s=pillStats(p);n+=s.n;ok+=s.ok});return{n,ok}}
+function allStats(){let ok=0,first=0,any=0;ORDER.forEach(id=>{const a=S.ans[id];if(a){any++;if(a.c&&!a.open)ok++;if(a.f)first++}});return{n:ORDER.length,ok,first,any}}
+function dot(p){const s=pillStats(p);return `<span class="dot ${s.ok===s.n?'full':s.any?'part':''}" aria-hidden="true"></span>`}
+
+function qHTML(id,num){
+ const {q}=Q[id],a0=S.ans[id],a=a0&&!a0.open?a0:null,pm=perm(id,q.o.length);
+ const opts=pm.map((oi,j)=>{let cls='';if(a){if(oi===q.a)cls='right';else if(oi===a.l)cls='wrong'}
+  return `<button type="button" data-q="${id}" data-o="${oi}" class="${cls}" ${a?'disabled':''}><span class="l">${'ABCD'[j]}</span><span>${esc(q.o[oi])}</span></button>`}).join('');
+ const ex=a?`<p class="expl"><b class="${a.c?'okt':'badt'}">${a.c?'Dobrze.':'Niestety nie.'}</b> ${esc(q.e)}</p><button type="button" class="linkbtn" data-retry="${id}">Odpowiedz jeszcze raz</button>`:'';
+ return `<div class="q" id="q-${id.replace('.','_')}"><p class="qt">${num?num+'. ':''}${esc(q.q)}</p><div class="opts">${opts}</div>${ex}</div>`;
+}
+function termsHTML(p){if(!p.k.length)return'';return `<div class="terms"><h4>Pojęcia kluczowe</h4><dl>${p.k.map(t=>{const g=GL[t];return `<div><dt>${esc(g.pl)} <i lang="en">(${esc(g.en)})</i><span class="badge b-${g.s}">${STAT[g.s]}</span></dt><dd>${esc(g.d)}</dd></div>`}).join('')}</dl></div>`}
+
+function vStart(){
+ const st=allStats();
+ const stages=[['Etap 0','Sygnał','r5',['ujawnienie','etykieta','zdemaskowanie','podejrzenie']],['Etap 1','Wnioskowanie','r3',['mniej wysiłku','mniej zdolności','„to nie jego”','naruszenie normy','„nie jak ja”']],['Etap 2','Sąd','r2',['kompetencja','ciepło, moralność','zaufanie','człowieczeństwo']],['Etap 3','Zachowanie','r6',['zatrudnienie','awans','pomoc','współpraca']]];
+ return `<section class="hero"><div>
+  <h1>Jak oceniamy ludzi, którzy korzystają z AI</h1>
+  <p class="lead">Kompendium psychologii percepcji społecznej użytkowników generatywnej AI: od kary za korzystanie z ChatGPT, przez jej mechanizmy i warunki, po perspektywę samych użytkowników. Każda pigułka wiedzy kończy się testem, a każde twierdzenie prowadzi do źródła.</p>
+  <div class="nums"><div><b>7</b>rozdziałów</div><div><b>${Object.keys(PILL).length}</b>pigułek</div><div><b>${ORDER.length}</b>pytań</div><div><b>${Object.keys(D.src).length}</b>źródeł</div></div>
+  <div class="row"><a class="cta" href="#${nextUnfinished()}">${st.any?'Kontynuuj naukę':'Zacznij od rozdziału 1'}</a><a class="ghost" href="#egzamin">Sprawdź się w egzaminie</a></div>
+  ${st.any?`<p class="small" style="margin-top:14px">Opanowane: ${st.ok} z ${st.n} pytań (${Math.round(st.ok/st.n*100)}%).</p>`:''}
+ </div>
+ <div class="model" aria-label="Model integracyjny oceny użytkowników AI">
+  <p class="cap">Model integracyjny. Kliknij element, aby przejść do rozdziału.</p>
+  <div class="stages">${stages.map(s=>`<a class="stage" href="#${s[2]}"><small>${s[0]}</small><b>${s[1]}</b><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></a>`).join('')}</div>
+  <a class="mods" href="#r5"><b>Moderatory na każdym połączeniu:</b> rodzaj zadania, stopień udziału AI, cel, kto ocenia, normy, tryb ujawnienia, personalizacja, kultura, walencja wyniku</a>
+  <a class="actor" href="#r4"><b>Gałąź użytkownika:</b> przewidywana kara → poczucie winy → ukrywanie AI (shadow AI)</a>
+ </div></section>
+ <h2 style="margin-bottom:16px">Rozdziały</h2>
+ <div class="chgrid">${D.ch.map(c=>{const s=chStats(c);return `<a class="chcard" href="#${c.id}"><span class="k">Rozdział ${c.n}</span><h3>${esc(c.t)}</h3><p>${esc(c.lead)}</p><div class="meter" aria-label="Opanowane ${s.ok} z ${s.n}"><i style="width:${s.ok/s.n*100}%"></i></div><span class="small">${c.p.length} pigułek · ${s.ok}/${s.n} pytań</span></a>`}).join('')}</div>`;
+}
+function nextUnfinished(){for(const c of D.ch)for(const p of c.p){const s=pillStats(p);if(s.ok<s.n)return p.id}return 'postepy'}
+
+function vChapter(c){
+ const i=D.ch.indexOf(c),prev=D.ch[i-1],next=D.ch[i+1];
+ return `<div class="chapter"><aside class="toc"><p class="eyebrow">Rozdział ${c.n}</p><b>${esc(c.t)}</b><ol>${c.p.map(p=>`<li><a href="#${p.id}">${dot(p)}<span>${esc(p.t)}</span></a></li>`).join('')}</ol></aside>
+ <article><p class="eyebrow">Rozdział ${c.n} z ${D.ch.length}</p><h2>${esc(c.t)}</h2><p class="lead">${esc(c.lead)}</p>
+ ${c.p.map((p,k)=>`<section class="pill" id="${p.id}"><p class="eyebrow">Pigułka ${c.n}.${k+1}</p><h3>${esc(p.t)}</h3><div class="body">${rich(p.b)}</div>${termsHTML(p)}
+  <div class="quiz"><h4>Sprawdź się</h4><p class="small" style="margin:0 0 4px">${pillStats(p).ok}/${p.q.length} poprawnie</p>${p.q.map((_,j)=>qHTML(p.id+'.'+j,j+1)).join('')}</div></section>`).join('')}
+ <div class="pager">${prev?`<a class="ghost" href="#${prev.id}">← Rozdział ${prev.n}</a>`:'<span></span>'}${next?`<a class="cta" href="#${next.id}">Rozdział ${next.n}: ${esc(next.t)} →</a>`:'<a class="cta" href="#egzamin">Egzamin końcowy →</a>'}</div>
+ </article></div>`;
+}
+
+let bibF={q:'',k:'all'};
+function vBib(){
+ return `<h2>Bibliografia</h2><p class="lead">Wszystkie ${Object.keys(D.src).length} źródła cytowane w kompendium. Kliknij pozycję, aby zobaczyć jej opis, wnioski i miejsca, w których jest cytowana.</p>
+ <div class="filters"><input id="bq" type="search" placeholder="Szukaj: autor, rok, temat…" value="${esc(bibF.q)}" aria-label="Szukaj w bibliografii"><div class="seg" role="group" aria-label="Rodzaj źródła">${[['all','Wszystkie'],['emp','Empiryczne'],['rev','Przeglądy'],['cls','Klasyka']].map(([k,l])=>`<button type="button" data-bk="${k}" aria-pressed="${bibF.k===k}">${l}</button>`).join('')}</div></div>
+ <ul class="bib" id="biblist">${bibList()}</ul>`;
+}
+function bibList(){
+ const q=bibF.q.toLowerCase().trim();
+ const L=Object.values(D.src).filter(s=>(bibF.k==='all'||s.kind===bibF.k)&&(!q||(s.apa+' '+s.o+' '+s.w).toLowerCase().includes(q))).sort((a,b)=>a.apa.localeCompare(b.apa,'pl'));
+ return L.map(s=>`<li><a class="t" href="#zrodlo-${s.k}"><div class="apa">${esc(s.apa)}</div><p class="o">${esc(s.o)}</p></a><span class="small">${KIND[s.kind]}${s.st==='preprint'?' · preprint':''}${s.sec?' · opis wtórny':''} · cytowane w ${s.cit.length} ${s.cit.length===1?'pigułce':'pigułkach'}</span></li>`).join('')||'<li>Brak wyników.</li>';
+}
+function vSrc(s){
+ const used=s.cit.map(id=>{const {p,c}=PILL[id];return `<li><a href="#${id}">Rozdział ${c.n}: ${esc(p.t)}</a></li>`}).join('');
+ return `<div class="detail"><p class="eyebrow"><a href="#bibliografia">← Bibliografia</a></p><h2>${esc(s.a)} (${esc(s.y)})</h2>
+ <p style="font-size:18px">${esc(s.apa)}</p>
+ ${s.sec?'<p class="warn">Streszczenie oryginału nie było dostępne w OpenAlex. Opis opiera się na raportach źródłowych. Przed cytowaniem warto sprawdzić tekst oryginalny.</p>':''}
+ ${s.st==='preprint'?'<p class="warn">Preprint: praca nie przeszła jeszcze recenzji.</p>':''}
+ <dl class="meta"><dt>Rodzaj</dt><dd>${KIND[s.kind]}</dd><dt>Status</dt><dd>${s.st==='peer-reviewed'?'recenzowane':esc(s.st)}</dd>${s.d?`<dt>Schemat</dt><dd>${esc(s.d)}</dd>`:''}${s.n?`<dt>Próba</dt><dd>${esc(s.n)}</dd>`:''}${s.doi?`<dt>DOI</dt><dd><a href="https://doi.org/${esc(s.doi)}" target="_blank" rel="noopener">${esc(s.doi)}</a></dd>`:''}</dl>
+ <h3>O czym jest ten tekst</h3><p>${esc(s.o)}</p>
+ <h3>Co z niego wynika</h3><p>${esc(s.w)}</p>
+ <h3>Gdzie jest cytowany w kompendium</h3><ul>${used}</ul>
+ ${s.ab?`<details><summary>Streszczenie z notatki w sejfie (po angielsku)</summary><p lang="en">${esc(s.ab)}</p></details>`:''}
+ ${s.det?`<details><summary>Szczegółowy opis z notatki w sejfie (po angielsku)</summary><p lang="en" style="white-space:pre-line">${esc(s.det)}</p></details>`:''}
+ </div>`;
+}
+let glQ='';
+function vGloss(){
+ return `<h2>Słowniczek terminów</h2><p class="lead">Polskie odpowiedniki pojęć z oryginalnymi nazwami angielskimi. Status mówi, czy termin jest ustalony w polskiej literaturze, czy to propozycja tłumaczenia pojęcia, które nie ma jeszcze przyjętego odpowiednika.</p>
+ <div class="legend"><span><span class="badge b-u">ustalony</span> w polskich podręcznikach i artykułach</span><span><span class="badge b-s">spotykany</span> używany, ale nie jedyny</span><span><span class="badge b-p">propozycja tłumaczenia</span> nowe pojęcie, podawaj też oryginał</span></div>
+ <div class="filters"><input id="gq" type="search" placeholder="Szukaj po polsku lub angielsku…" value="${esc(glQ)}" aria-label="Szukaj w słowniczku"></div>
+ <div class="scroll"><table class="stack"><thead><tr><th>Termin polski</th><th>Oryginał</th><th>Status</th><th>Znaczenie</th></tr></thead><tbody id="gbody">${glRows()}</tbody></table></div>`;
+}
+function glRows(){const q=glQ.toLowerCase().trim();return D.gl.filter(g=>!q||(g.pl+' '+g.en+' '+g.d).toLowerCase().includes(q)).sort((a,b)=>a.pl.localeCompare(b.pl,'pl')).map(g=>`<tr><td><b>${esc(g.pl)}</b></td><td><i lang="en">${esc(g.en)}</i></td><td><span class="badge b-${g.s}">${STAT[g.s]}</span></td><td>${esc(g.d)}</td></tr>`).join('')}
+
+function vProg(){
+ const st=allStats(),wrong=ORDER.filter(id=>S.ans[id]&&(!S.ans[id].c||S.ans[id].open));
+ return `<h2>Twoje postępy</h2>
+ <div class="cards2" style="margin-top:20px"><div><div class="big">${Math.round(st.ok/st.n*100)}%</div><p>opanowanych pytań (${st.ok} z ${st.n})</p><p class="small">Za pierwszym razem poprawnie: ${st.first}. Odpowiedziano na ${st.any} z ${st.n}.</p>
+  <div class="row"><a class="cta" href="#${nextUnfinished()}">Ucz się dalej</a><button type="button" id="wipe">Wyczyść postępy</button></div></div>
+  <div class="bars">${D.ch.map(c=>{const s=chStats(c);return `<a href="#${c.id}"><span>Rozdział ${c.n}: ${esc(c.t)}</span><b>${s.ok}/${s.n}</b><span class="meter"><i style="width:${s.ok/s.n*100}%"></i></span></a>`}).join('')}</div></div>
+ <h3 style="margin-top:36px">Powtórka błędów (${wrong.length})</h3>
+ ${wrong.length?`<p class="small">Pytania, na które ostatnia odpowiedź była błędna. Odpowiedz ponownie, a po poprawnej odpowiedzi pytanie zniknie z listy przy następnym wejściu.</p><div class="quiz" style="border-color:var(--acc)">${wrong.map(id=>`<p class="small" style="margin:14px 0 0"><a href="#${Q[id].p.id}">${esc(Q[id].p.t)}</a></p>${qHTML(id)}`).join('')}</div>`:'<p>Brak błędów do powtórki.</p>'}`;
+}
+
+function newExam(){const ids=[...ORDER];for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}S.exam={ids:ids.slice(0,20),i:0,r:{}};save()}
+function vExam(){
+ const E=S.exam;
+ if(!E)return `<div class="exam"><h2>Egzamin</h2><p class="lead">20 losowych pytań ze wszystkich rozdziałów, jedno po drugim. Po każdej odpowiedzi zobaczysz wyjaśnienie. Wynik trafia też do Twoich postępów.</p><button type="button" class="cta" id="startExam">Rozpocznij egzamin</button></div>`;
+ if(E.i>=E.ids.length){const ok=E.ids.filter(id=>E.r[id]).length,miss=E.ids.filter(id=>!E.r[id]);
+  return `<div class="exam"><h2>Wynik egzaminu</h2><div class="big">${ok}/${E.ids.length}</div><p>${ok>=18?'Znakomicie, to poziom eksperta.':ok>=14?'Dobrze. Przejrzyj pigułki z błędnymi odpowiedziami.':'Warto wrócić do rozdziałów i powtórzyć materiał.'}</p>
+  ${miss.length?`<h3>Do powtórki</h3><ul>${miss.map(id=>`<li><a href="#${Q[id].p.id}">${esc(Q[id].p.t)}</a>: ${esc(Q[id].q.q)}</li>`).join('')}</ul>`:''}
+  <div class="row"><button type="button" class="cta" id="startExam">Nowy egzamin</button><a class="ghost" href="#postepy">Postępy</a></div></div>`}
+ const id=E.ids[E.i],q=Q[id].q,ans=E.r[id];const pm=perm(id,q.o.length);
+ const done=id in E.r;
+ return `<div class="exam"><p class="eyebrow">Pytanie ${E.i+1} z ${E.ids.length} · Rozdział ${Q[id].c.n}</p><div class="meter" style="margin-bottom:18px"><i style="width:${E.i/E.ids.length*100}%"></i></div>
+ <div class="q"><p class="qt" style="font-size:19px">${esc(q.q)}</p><div class="opts">${pm.map((oi,j)=>{let cls='';if(done){if(oi===q.a)cls='right';else if(oi===E.last)cls='wrong'}return `<button type="button" data-x="${oi}" class="${cls}" ${done?'disabled':''}><span class="l">${'ABCD'[j]}</span><span>${esc(q.o[oi])}</span></button>`}).join('')}</div>
+ ${done?`<p class="expl"><b class="${ans?'okt':'badt'}">${ans?'Dobrze.':'Niestety nie.'}</b> ${esc(q.e)}</p><div class="row" style="margin-top:12px"><button type="button" class="cta" id="nextQ">${E.i+1<E.ids.length?'Następne pytanie':'Zobacz wynik'}</button></div>`:''}</div></div>`;
+}
+
+let cur='';
+function route(){
+ hideTip();
+ const h=decodeURIComponent(location.hash.slice(1))||'start';let html,nav='start',target=null;
+ const ch=D.ch.find(c=>c.id===h);
+ if(ch){html=vChapter(ch);nav='r1'}
+ else if(PILL[h]){html=vChapter(PILL[h].c);nav='r1';target=h}
+ else if(h==='bibliografia'){html=vBib();nav=h}
+ else if(h.startsWith('zrodlo-')&&D.src[h.slice(7)]){html=vSrc(D.src[h.slice(7)]);nav='bibliografia'}
+ else if(h==='slowniczek'){html=vGloss();nav=h}
+ else if(h==='postepy'){html=vProg();nav=h}
+ else if(h==='egzamin'){html=vExam();nav=h}
+ else html=vStart();
+ const view=ch?ch.id:PILL[h]?PILL[h].c.id:h;
+ $('#app').innerHTML=html;
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(target){const el=document.getElementById(target);el&&el.scrollIntoView()}else if(view!==cur)scrollTo(0,0);
+ cur=view;
+}
+function rerender(keepY){const y=scrollY;route();if(keepY)scrollTo(0,y)}
+
+/* tooltip */
+const tip=$('#tip');let tipFor=null;
+const touch=matchMedia('(hover: none)').matches;
+function showTip(a){
+ const s=D.src[a.dataset.k];if(!s)return;tipFor=a;
+ tip.innerHTML=`<p class="apa">${esc(s.apa)}</p><p class="m">${KIND[s.kind]}${s.d?' · '+esc(s.d):''}${s.n?' · '+esc(s.n):''}${s.st==='preprint'?' · preprint':''}</p><p><b>O czym:</b> ${esc(s.o)}</p><p><b>Co wynika:</b> ${esc(s.w)}</p><p class="hint">${touch?'Dotknij ponownie, aby otworzyć pełny opis.':'Kliknij, aby otworzyć pełny opis źródła.'}</p>`;
+ tip.style.display='block';
+ const r=a.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+ let x=Math.min(Math.max(8,r.left),innerWidth-w-8),y=r.bottom+8;
+ if(y+h>innerHeight-8&&r.top-h-8>8)y=r.top-h-8;
+ tip.style.left=x+'px';tip.style.top=y+'px';
+}
+function hideTip(){tip.style.display='none';tipFor=null}
+document.addEventListener('mouseover',e=>{const a=e.target.closest&&e.target.closest('a.cite');if(a&&!touch)showTip(a)});
+document.addEventListener('mouseout',e=>{const a=e.target.closest&&e.target.closest('a.cite');if(a&&!touch)hideTip()});
+document.addEventListener('focusin',e=>{const a=e.target.closest&&e.target.closest('a.cite');if(a)showTip(a);else if(!tip.contains(e.target))hideTip()});
+addEventListener('scroll',()=>{if(!touch)hideTip()},{passive:true});
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a.cite');
+ if(a&&touch&&tipFor!==a){e.preventDefault();showTip(a);return}
+ if(!a&&touch&&!tip.contains(e.target))hideTip();
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q){const id=b.dataset.q,o=+b.dataset.o,prev=S.ans[id],c=o===Q[id].q.a;S.ans[id]={c,l:o,f:prev?prev.f:c};save();const box=b.closest('.q');box.outerHTML=qHTML(id,box.querySelector('.qt').textContent.match(/^(\d+)\./)?.[1]);refreshSide();return}
+ if(b.dataset.retry){const id=b.dataset.retry;S.ans[id]={...S.ans[id],open:true};save();const box=b.closest('.q');box.outerHTML=qHTML(id,box.querySelector('.qt').textContent.match(/^(\d+)\./)?.[1]);return}
+ if(b.dataset.bk){bibF.k=b.dataset.bk;document.querySelectorAll('[data-bk]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#biblist').innerHTML=bibList();return}
+ if(b.id==='startExam'){newExam();rerender();return}
+ if(b.dataset.x!==undefined&&S.exam){const E=S.exam,id=E.ids[E.i];if(id in E.r)return;const o=+b.dataset.x,c=o===Q[id].q.a;E.r[id]=c;E.last=o;const prev=S.ans[id];S.ans[id]={c,l:o,f:prev?prev.f:c};save();rerender(true);return}
+ if(b.id==='nextQ'){S.exam.i++;S.exam.last=null;save();rerender();return}
+ if(b.id==='wipe'){if(b.dataset.sure){S={ans:{},exam:null};save();rerender()}else{b.dataset.sure=1;b.textContent='Kliknij ponownie, aby usunąć wszystkie odpowiedzi'}return}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='bq'){bibF.q=e.target.value;$('#biblist').innerHTML=bibList()}
+ if(e.target.id==='gq'){glQ=e.target.value;$('#gbody').innerHTML=glRows()}
+});
+function refreshSide(){document.querySelectorAll('aside.toc a').forEach(a=>{const p=PILL[a.getAttribute('href').slice(1)];if(p)a.querySelector('.dot').outerHTML=dot(p.p)});document.querySelectorAll('.pill').forEach(sec=>{const p=PILL[sec.id];const s=sec.querySelector('.quiz>.small');if(p&&s)s.textContent=pillStats(p.p).ok+'/'+p.p.q.length+' poprawnie'})}
+
+function start(data){
+ let saved=data&&data.state;
+ if(!saved){try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}}
+ if(saved&&typeof saved==='object')S=Object.assign({ans:{},exam:null},saved);
+ addEventListener('hashchange',route);route();
+}
+window.claude?.hot?.snapshot?.(()=>({state:S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
