@@ -22,6 +22,9 @@
     prolific_pid: pid || ("TEST_" + Math.random().toString(36).slice(2, 10)),
     study_id: params.get("STUDY_ID") || "",
     session_id: params.get("SESSION_ID") || "",
+    // STUDY_ID nie identyfikuje osoby → kopia trafia też do karty „dane”
+    // (study_id/session_id/prolific_pid skrypt Apps Script zapisuje w karcie „id_prolific”)
+    prolific_study: params.get("STUDY_ID") || "",
     start_iso: new Date().toISOString()
   };
   const T0 = performance.now();
@@ -264,7 +267,9 @@
     D.sc_szzp_afekt = r3(mean([1, 2, 3, 4, 5].map(sz)));
     D.sc_szzp_zachowania = r3(mean([6, 7, 8, 9, 10].map(sz)));
     D.sc_szzp_ogolny = r3(mean([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(sz)));
-    D.uwaga_ok = D.szzp_attn === 3 ? 1 : 0;
+    D.uwaga_szzp_ok = D.szzp_attn === 3 ? 1 : 0;   // „raczej się nie zgadzam”
+    D.uwaga_pvq_ok = D.pvq_attn === 5 ? 1 : 0;     // „niepodobna/niepodobny do mnie”
+    D.uwaga_ok = D.uwaga_szzp_ok + D.uwaga_pvq_ok;  // liczba poprawnych odpowiedzi (0–2)
 
     // Moduł działań: średnia z 14 pozycji
     D.sc_dzial_srednia = r3(mean(Array.from({ length: 14 }, (_, k) => v("dzial", k + 1))));
@@ -308,7 +313,7 @@
 
   function showDebrief({ offline }) {
     const back = CFG.PROLIFIC_COMPLETION_URL
-      ? `<div class="actions"><a class="btn" href="${esc(CFG.PROLIFIC_COMPLETION_URL)}" style="text-decoration:none">Wróć do Prolific, aby zakończyć badanie</a></div>` : "";
+      ? `<div class="finish"><a class="btn big" id="prolificBack" href="${esc(CFG.PROLIFIC_COMPLETION_URL)}">Zakończ badanie i wróć na platformę Prolific</a></div>` : "";
     const dbg = (offline || DEBUG) ? `
       <div class="debug">
         ${offline ? `<div class="notice">Tryb testowy: adres zapisu (ENDPOINT) nie jest ustawiony w <code>config.js</code>, więc dane nie zostały nigdzie wysłane.</div>` : ""}

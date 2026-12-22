@@ -41,19 +41,21 @@ window.CONTENT = {
 
     /* PVQ-21 (ESS; Cieciuch i Davidov, 2012). Wersja dopasowana do płci.
        Kodowanie surowe jak w pliku PVQ-21: 1 = bardzo podobna … 6 = zupełnie niepodobna
-       (składnia SPSS najpierw odwraca: 7 − x). */
+       (składnia SPSS najpierw odwraca: 7 − x).
+       Na ekranie kolejność odwrócona: od lewej „zupełnie niepodobna” do prawej „bardzo podobna”
+       (wartości zapisywane w danych bez zmian). Pozycja sprawdzająca uwagę: poprawna odpowiedź = 5. */
     PVQ: {
       code: "pvq",
       title: "Opisy osób",
       instruction: `<p>Na kolejnych ekranach przeczytasz opisy różnych osób. Zaznacz, w jakim stopniu każda z tych osób jest (lub też nie jest) podobna do Ciebie.</p>`,
       prompt: "W jakim stopniu ta osoba jest podobna do Ciebie?",
       scale: [
-        [1, "Bardzo {podobna|podobny} do mnie"],
-        [2, "{Podobna|Podobny} do mnie"],
-        [3, "W pewnym stopniu {podobna|podobny} do mnie"],
-        [4, "Nieco {podobna|podobny} do mnie"],
+        [6, "Zupełnie {niepodobna|niepodobny} do mnie"],
         [5, "{Niepodobna|Niepodobny} do mnie"],
-        [6, "Zupełnie {niepodobna|niepodobny} do mnie"]
+        [4, "Nieco {podobna|podobny} do mnie"],
+        [3, "W pewnym stopniu {podobna|podobny} do mnie"],
+        [2, "{Podobna|Podobny} do mnie"],
+        [1, "Bardzo {podobna|podobny} do mnie"]
       ],
       items: [
         [1,  "Ważne jest dla {niej|niego} wymyślanie nowych rzeczy i twórcze podejście. Lubi robić wszystko na swój własny, oryginalny sposób."],
@@ -76,7 +78,8 @@ window.CONTENT = {
         [18, "Ważne jest dla {niej|niego}, aby być {lojalną|lojalnym} wobec przyjaciół. Chce być {oddana|oddany} wobec bliskich sobie osób."],
         [19, "Jest głęboko {przekonana|przekonany}, że ludzie powinni dbać o przyrodę. Ważna jest dla {niej|niego} troska o środowisko naturalne."],
         [20, "Ważna jest dla {niej|niego} tradycja. Stara się kultywować zwyczaje religijne lub rodzinne."],
-        [21, "Szuka okazji do zabawy. Ważne jest dla {niej|niego}, aby robić to, co sprawia {jej|mu} przyjemność."]
+        [21, "Szuka okazji do zabawy. Ważne jest dla {niej|niego}, aby robić to, co sprawia {jej|mu} przyjemność."],
+        ["attn", "Jeśli czytasz to zdanie, zaznacz odpowiedź „{Niepodobna|Niepodobny} do mnie”."]
       ]
     },
 
@@ -89,7 +92,7 @@ window.CONTENT = {
       title: "Pytania o Twoje zachowania",
       instruction: `<p>Na kolejnych ekranach zobaczysz pytania dotyczące Twoich zachowań i odczuć w różnych sytuacjach. Na każde pytanie odpowiedz <strong>TAK</strong> albo <strong>NIE</strong>. Nie ma odpowiedzi dobrych ani złych – odpowiadaj zgodnie z tym, jak zwykle się zachowujesz.</p>`,
       prompt: "",
-      scale: [[1, "TAK"], [0, "NIE"]],
+      scale: [[0, "NIE"], [1, "TAK"]],
       items: [
         [2,  "Czy często obawiasz się nowych, nieoczekiwanych sytuacji?"],
         [3,  "Czy trudno jest ci zadzwonić do kogoś, kogo nie znasz?"],
